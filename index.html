@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SketchToTap: Your idea. Ready to tap.</title>
+<title>SketchToTap by Andreas Laing: Your idea. Ready to tap.</title>
 <meta name="description" content="Got an app in mind but don’t know how to make it? SketchToTap designs it, builds it and keeps it running, for coaches, studios, clubs and anyone with an idea.">
+<meta name="author" content="Andreas Laing">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SketchToTap","url":"https://sketchtotap.com/","slogan":"Your idea. Ready to tap.","founder":{"@type":"Person","name":"Andreas Laing","jobTitle":"App developer"}}</script>
 <link rel="canonical" href="https://sketchtotap.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sketchtotap.com/">
@@ -67,8 +69,10 @@ button, input, textarea, select { font: inherit; color: inherit; }
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 22px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; text-decoration: none; }
-.brand svg { width: 28px; height: 28px; }
-.links { display: none; gap: 30px; font-weight: 500; }
+.brand svg { width: 30px; height: 30px; flex: none; }
+.brand span { line-height: 1.1; }
+.brand small { display: block; margin-top: 3px; font-weight: 500; font-size: .875rem; letter-spacing: 0; }
+.links { display: none; gap: clamp(16px, 2.3vw, 30px); font-weight: 500; }
 .links a { text-decoration: none; }
 .links a:hover { text-decoration: underline; text-underline-offset: 6px; }
 .links a { white-space: nowrap; }
@@ -278,6 +282,11 @@ h3 { font-weight: 600; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.
   .w-laing .text { order: 2; }
 }
 .w-onedone .ridge { display: block; position: relative; z-index: -1; left: 50%; width: max(100%, 1100px); height: 520px; margin-top: -250px; transform: translateX(-50%); }
+#about { padding-block: 24px 64px; }
+.about-me { display: grid; gap: 28px; }
+.about-me .soft { margin-top: 16px; max-width: 54ch; font-size: 1.125rem; }
+.sign { font: 400 clamp(4.2rem, 17vw, 6.6rem)/.82 var(--pen); color: var(--ink); transform: rotate(-4deg); transform-origin: left center; }
+@media (min-width: 960px) { #about { padding-block: 40px 96px; } .about-me { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 72px; align-items: center; } }
 #questions { padding-top: 40px; }
 .faq { display: grid; gap: 32px; }
 @media (min-width: 960px) { .faq { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 72px; } }
@@ -324,9 +333,9 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
   <header class="wrap top">
     <a class="brand" href="#story">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3h7a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-7z" fill="currentColor"/><path d="M16 3.400C13 3 10.500 3 8.800 3.400 5 4 3.600 6.500 3.300 9.500 3 14 3 18.500 3.400 23c.3 3.500 2.400 5.500 6 5.800 2.200.2 4.400.2 6.600 0" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
-      SketchToTap
+      <span>SketchToTap<small>by Andreas Laing</small></span>
     </a>
-    <nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#why">Why an app</a><a href="#apps">My apps</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
+    <nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#why">Why an app</a><a href="#apps">My apps</a><a href="#about">About me</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
   </header>
 
   <div class="wrap stage">
@@ -468,6 +477,17 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     </div>
   </section>
 
+  <section class="plain" id="about">
+    <div class="wrap about-me">
+      <p class="sign" aria-hidden="true">Andreas Laing</p>
+      <div>
+        <h2>Hi, I’m Andreas</h2>
+        <p class="soft">I build apps on my own, from the first sketch to the App Store. ONEdone is my own app. For Laing Innotech I rebuilt the app for their desk controllers from the ground up.</p>
+        <p class="soft">If we work together, you talk to me and nobody else. I read your message, I draw your draft and I build your app.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="plain" id="questions">
     <div class="wrap faq">
       <h2>Good to know before you start</h2>
@@ -513,8 +533,8 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
 </main>
 
 <footer><div class="wrap">
-  <p>SketchToTap, Ohio, USA</p>
-  <p><a href="mailto:andreas.laing@onedone.us">andreas.laing@onedone.us</a></p>
+  <p>SketchToTap by Andreas Laing, Ohio, USA</p>
+  <p><a class="mail" data-user="andreas.laing" data-host="icloud.com">andreas.laing (at) icloud.com</a></p>
   <p><a href="privacy.html">Privacy policy</a></p>
 </div></footer>
 
@@ -670,6 +690,12 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     feats.forEach(function (f) { f.addEventListener('click', function () { if (small.matches) world.querySelector('.fan').scrollIntoView({ block: 'nearest' }); }); });
   });
 
+  // Puts the address together in the browser, so simple spam bots don't find it.
+  [].forEach.call(document.querySelectorAll('.mail'), function (a) {
+    var m = a.dataset.user + '@' + a.dataset.host;
+    a.href = 'mailto:' + m; a.textContent = m;
+  });
+
   var form = document.getElementById('form');
   var fields = ['idea', 'name', 'email'].map(function (id) { return document.getElementById(id); });
   function check(f) {
@@ -680,7 +706,7 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
   fields.forEach(function (f) { f.addEventListener('input', function () { if (f.hasAttribute('aria-invalid')) check(f); }); });
   form.noValidate = true; // The page shows its own messages; without JavaScript the browser's stay on.
   var send = document.getElementById('send'), problem = document.getElementById('problem'), sent = document.getElementById('sent');
-  var MAIL = 'andreas.laing@onedone.us', busy = false;
+  var MAIL = ['andreas.laing', 'icloud.com'].join('@'), busy = false;
   function fail(text) { problem.textContent = text; problem.hidden = false; }
   form.addEventListener('submit', function (e) {
     e.preventDefault();

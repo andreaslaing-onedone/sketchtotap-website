@@ -35,7 +35,7 @@ p + p { margin-top: 12px; }
 <p class="date">Last updated: December 28, 2026</p>
 
 <h2>Who runs this website</h2>
-<p>SketchToTap is run by Andreas Laing, Tipp City, Ohio, United States. If you have a question about your data, write to <a href="mailto:andreas.laing@onedone.us">andreas.laing@onedone.us</a>.</p>
+<p>SketchToTap is run by Andreas Laing, Tipp City, Ohio, United States. If you have a question about your data, write to <a class="mail" data-user="andreas.laing" data-host="icloud.com">andreas.laing (at) icloud.com</a>.</p>
 
 <h2>What you send me</h2>
 <p>When you use the contact form, I get your name, your email address, your idea and the look you picked. I use them to answer you and, if you want one, to prepare an offer. I don’t sell them and I don’t use them for advertising.</p>
@@ -61,5 +61,14 @@ p + p { margin-top: 12px; }
 <p>If something here changes, I update this page and the date at the top.</p>
 </main>
 </div>
+<script>
+(function () {
+  // Puts the address together in the browser, so simple spam bots don't find it.
+  [].forEach.call(document.querySelectorAll('.mail'), function (a) {
+    var m = a.dataset.user + '@' + a.dataset.host;
+    a.href = 'mailto:' + m; a.textContent = m;
+  });
+})();
+</script>
 </body>
 </html>

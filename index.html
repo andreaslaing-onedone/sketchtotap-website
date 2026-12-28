@@ -1,0 +1,708 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SketchToTap: Your idea. Ready to tap.</title>
+<meta name="description" content="Got an app in mind but don’t know how to make it? SketchToTap designs it, builds it and keeps it running, for coaches, studios, clubs and anyone with an idea.">
+<link rel="canonical" href="https://sketchtotap.com/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sketchtotap.com/">
+<meta property="og:title" content="Your idea. Ready to tap.">
+<meta property="og:description" content="Apps for coaches, studios, clubs and anyone with an idea. Designed, built and kept running by one person in Ohio.">
+<meta property="og:image" content="https://sketchtotap.com/assets/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fff'/%3E%3Cpath d='M16 5h6a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-6z' fill='%231d2b9a'/%3E%3Cpath d='M16 5h-6a5 5 0 0 0-5 5v12a5 5 0 0 0 5 5h6' fill='none' stroke='%231d2b9a' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Reenie+Beanie&family=Big+Shoulders+Display:wght@700;900&family=M+PLUS+Rounded+1c:wght@500;800&family=Tilt+Neon&display=swap">
+<style>
+:root {
+  color-scheme: light;
+  --ink: #1d2b9a;
+  --ink-deep: #141f78;
+  --text: #10182b;
+  --soft: #4a5468;
+  --mist: #f1f4f9;
+  --sans: "Onest", -apple-system, "Segoe UI", sans-serif;
+  --pen: "Reenie Beanie", "Bradley Hand", "Segoe Print", cursive;
+  --edge: 20px;
+}
+@media (min-width: 760px) { :root { --edge: 48px; } }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { background: var(--mist); color: var(--text); font: 400 1.0625rem/1.6 var(--sans); }
+a { color: inherit; }
+button, input, textarea, select { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--focus, var(--ink)); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1160px; margin-inline: auto; padding-inline: var(--edge); }
+
+/* ---------- The story: idea, draft, real app, better app ----------
+   data-stage 0 paper, 1 draft, 2 built, 3 kept running. From stage 2 on the
+   chosen example app (data-look) sets colors and type. */
+.story { position: relative; isolation: isolate; color: var(--h-text); --focus: var(--h-text); transition: color .7s;
+  --h-text: #10182b; --h-lead: #4a5468; --h-btn: #1d2b9a; --h-btn-text: #fff; }
+.story.color { --h-btn: #fff; --h-btn-text: #1d2b9a; }
+.story[data-stage="1"] { --h-text: #323c52; --h-lead: #4a5468; }
+.story.color[data-look="coach"] { --h-text: #fff; --h-lead: #e2e7ff; --ring-gap: #1d2b9a; }
+.story.color[data-look="yoga"]  { --h-text: #fff; --h-lead: #fff; --ring-gap: #4a4596; }
+.story.color[data-look="run"]   { --h-text: #e9fff1; --h-lead: #c5d0d6; --ring-gap: #05060c; }
+.story.color[data-look="team"]  { --h-text: #fff; --h-lead: #fff; --ring-gap: #146636; }
+.story { padding-bottom: 44vh; }
+.back { position: absolute; inset: 0; z-index: -1; -webkit-mask-image: var(--melt); mask-image: var(--melt); --melt: linear-gradient(#000 calc(100% - 50vh), #000d calc(100% - 41vh), #0008 calc(100% - 25vh), #0003 calc(100% - 10vh), transparent); }
+.back > div { position: sticky; top: 0; height: 100vh; max-height: 100%; overflow: hidden; background: #fff; }
+.scene { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
+.s-draft { background: #e9edf3; }
+.s-coach { background: #1d2b9a; }
+.s-yoga { background: linear-gradient(#252a6e 0%, #5750a6 68%, #c07fae 92%, #e9a9b4 100%); }
+.s-yoga::before { content: ""; position: absolute; inset: 0 0 50% 0; opacity: .6;
+  background-image: radial-gradient(#fff 1.2px, transparent 1.8px), radial-gradient(#fff 1px, transparent 1.6px);
+  background-size: 190px 130px, 130px 170px; background-position: 20px 30px, 80px 60px; }
+.s-run { background: #05060c; }
+.s-team { background: repeating-linear-gradient(90deg, #146636 0 110px, #187040 110px 220px); }
+.story[data-stage="1"] .s-draft, .story.color[data-look="coach"] .s-coach, .story.color[data-look="yoga"] .s-yoga,
+.story.color[data-look="run"] .s-run, .story.color[data-look="team"] .s-team { opacity: 1; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 22px; }
+.brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.35rem; letter-spacing: -0.02em; text-decoration: none; }
+.brand svg { width: 28px; height: 28px; }
+.links { display: none; gap: 30px; font-weight: 500; }
+.links a { text-decoration: none; }
+.links a:hover { text-decoration: underline; text-underline-offset: 6px; }
+.links a { white-space: nowrap; }
+@media (min-width: 880px) { .links { display: flex; } }
+
+.panel { display: flex; flex-direction: column; justify-content: center; align-items: flex-start; min-height: 74vh; }
+.panel.words { min-height: 0; padding-block: 20px 40px; }
+h1 span { display: block; }
+h1 .dream { font: 400 clamp(4.6rem, 11.4vw, 9rem)/.8 var(--pen); color: var(--ink); letter-spacing: -0.02em; margin-left: -0.03em; }
+h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans); letter-spacing: -0.045em; margin-top: .08em; }
+.lead { margin-top: 20px; max-width: 44ch; font-size: 1.1875rem; line-height: 1.5; color: var(--h-lead); transition: color .4s; }
+.btn { display: inline-block; padding: 15px 26px; border: 0; border-radius: 12px; font-weight: 600; text-decoration: none; cursor: pointer; }
+.story .btn { margin-top: 26px; background: var(--h-btn); color: var(--h-btn-text); }
+.btn:active { transform: translateY(1px); }
+.watch { margin-top: 30px; font: 400 1.9rem/1 var(--pen); color: var(--ink); display: flex; gap: 10px; align-items: center; }
+.watch svg { width: 26px; height: 34px; }
+
+.big { max-width: 13ch; font: 600 clamp(2.5rem, 5.6vw, 4.5rem)/1.05 var(--sans); letter-spacing: -0.04em; }
+/* The draft is still a draft: thin type in a dashed frame. */
+.panel.draft .big { font-weight: 400; letter-spacing: -0.03em; border: 2px dashed #8a94aa; border-radius: 6px; padding: .12em .2em .18em; margin-left: -.05em; }
+.story.color[data-look="yoga"] .look-type { font: 800 clamp(2.3rem, 5.2vw, 4.1rem)/1.14 "M PLUS Rounded 1c", var(--sans); letter-spacing: -0.02em; }
+.story.color[data-look="run"] .look-type { font: 400 clamp(2.5rem, 5.7vw, 4.6rem)/1.08 "Tilt Neon", var(--sans); letter-spacing: 0; color: #b0ffca; text-shadow: 0 0 12px #1fdc63, 0 0 42px #0fae48; }
+.story.color[data-look="team"] .look-type { font: 900 clamp(3.3rem, 7.4vw, 5.9rem)/.9 "Big Shoulders Display", Impact, sans-serif; letter-spacing: 0; text-transform: uppercase; }
+
+.pick { width: 100%; max-width: 560px; margin-top: 30px; }
+.pick p { font-weight: 600; margin-bottom: 14px; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (min-width: 560px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+.tile { height: 58px; border: 0; border-radius: 12px; cursor: pointer; font-size: 1.05rem; line-height: 1; box-shadow: 0 0 0 1px #fff5; }
+.tile[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ring-gap, #fff), 0 0 0 6px var(--h-text); }
+.t-coach { background: #fff; color: var(--ink); font-family: var(--sans); font-weight: 600; }
+.t-yoga { background: linear-gradient(#5750a6, #a8648f); color: #fff; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; }
+.t-run { background: #05060c; color: #b0ffca; font-family: "Tilt Neon", sans-serif; }
+.t-team { background: #187040; color: #fff; font-family: "Big Shoulders Display", Impact, sans-serif; font-weight: 900; font-size: 1.45rem; text-transform: uppercase; }
+
+/* The phone stays at the side and the text moves past it, on every screen size. */
+.stage { display: grid; grid-template-columns: minmax(0, 1fr) var(--phone); column-gap: var(--between); }
+.demo { position: sticky; z-index: 2; align-self: start; }
+.rig { width: 320px; position: relative; }
+.cap { display: none; }
+@media (max-width: 959px) {
+  .stage { --phone: 224px; --between: 36px; --zoom: .7; }
+  .panel { grid-column: 1; min-height: 88vh; padding-block: 24px; }
+  .panel.words { display: contents; }
+  h1 { grid-column: 1 / -1; padding-block: 8px 22px; }
+  .start { grid-column: 1; min-height: 62vh; } /* keeps the sketch a sketch until people scroll */
+  .stage .tiles { grid-template-columns: 1fr 1fr; }
+  .start .lead { margin-top: 0; }
+  .demo { grid-column: 2; grid-row: 2 / span 4; top: max(12px, calc(50vh - 220px)); }
+  .rig { zoom: var(--zoom); }
+  .note { left: -12px; right: 0; }
+}
+@media (max-width: 599px) {
+  .stage { --phone: 134px; --between: 16px; --zoom: .46; }
+  .demo { top: max(12px, calc(50vh - 150px)); }
+  .hint { font-size: 2.5rem; margin-left: 4px; }
+  .lead { font-size: 1.0625rem; }
+  .story .btn { padding: 14px 18px; }
+  .watch { font-size: 1.7rem; line-height: 1; }
+  .panel .big { font-size: 2.05rem; }
+  .story.color[data-look="yoga"] .look-type { font-size: 1.85rem; }
+  .story.color[data-look="run"] .look-type { font-size: 2rem; }
+  .story.color[data-look="team"] .look-type { font-size: 2.7rem; }
+  .stage .tiles { grid-template-columns: 1fr; gap: 10px; }
+  .tile { height: 46px; }
+}
+@media (max-width: 959px) and (max-height: 600px) { .stage { --phone: 160px; --zoom: .5; } .demo { top: 40px; } }
+@media (min-width: 960px) {
+  .stage { --phone: 320px; --between: 72px; }
+  .panel { grid-column: 1; min-height: 100vh; }
+  .panel.words { min-height: calc(100vh - 76px); padding-block: 0 60px; }
+  .demo { grid-column: 2; grid-row: 1 / span 4; align-self: start; top: max(8px, calc(50vh - 318px)); margin: 0 0 56px; padding: 0; }
+  .cap { display: block; margin-top: 16px; text-align: center; font-weight: 600; min-height: 1.6em; }
+}
+
+/* ---------- The phone: a pen sketch that turns into an app ---------- */
+.hint { color: var(--ink); transition: opacity .3s; font: 400 2rem/1 var(--pen); display: flex; align-items: flex-end; gap: 8px; margin: 0 0 8px 12px; }
+.hint svg { width: 34px; height: 34px; flex: none; }
+.phone { background: #fff; border: 2.5px solid var(--ink); border-radius: 46px 38px 50px 36px / 38px 50px 36px 48px; padding: 22px 16px 20px; display: grid; gap: 12px; transition: border-radius .5s, border-width .5s, padding .5s, background .4s, border-color .4s; }
+.phone.wired { border: 2px solid #8a94aa; border-radius: 40px; padding: 22.5px 16.5px 20.5px; }
+.phone.wired .drawn { opacity: 0; } .phone.wired .real { opacity: 1; font: 500 1.2rem/1 var(--sans); color: #4a5468; }
+.phone.done { border-width: 9px; border-color: var(--frame); border-radius: 46px; padding: 15.5px 9.5px 13.5px; background: var(--app); }
+.title { height: 34px; display: grid; align-items: center; padding-left: 6px; }
+.title > * { grid-area: 1 / 1; transition: opacity .4s; }
+.title .drawn { font: 400 2rem/1 var(--pen); color: var(--ink); }
+.title .real { font: 700 1.35rem/1 var(--app-font); color: var(--app-text); opacity: 0; }
+.phone.done .drawn { opacity: 0; } .phone.done .real { opacity: 1; }
+.block { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; --x: 50%; --y: 50%; }
+.b0 { height: 112px; } .b1 { height: 98px; } .b2 { height: 146px; } .b3 { height: 56px; }
+.layer { position: absolute; inset: 0; display: block; }
+.sketch { border: 2px solid var(--ink); border-radius: 18px 10px 22px 8px / 9px 20px 10px 18px; color: var(--ink); font: 400 1.75rem/1 var(--pen); padding: 12px 14px; transition: opacity .2s .45s; }
+.b1 .sketch, .b3 .sketch { border-radius: 9px 20px 8px 24px / 20px 9px 18px 10px; }
+.b3 .sketch { text-align: center; }
+.block:hover .sketch { background: #f2f4ff; }
+.sketch svg, .m2 svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.made { border-radius: var(--round); overflow: hidden; clip-path: circle(0 at var(--x) var(--y)); transition: clip-path .6s cubic-bezier(.3, .7, .3, 1); font: 500 1rem/1.3 var(--app-font); }
+.block[aria-pressed="true"] .made { clip-path: circle(420px at var(--x) var(--y)); }
+.block[aria-pressed="true"] .sketch { opacity: 0; }
+.wire { border: 1.5px solid #a9b2c4; border-radius: 8px; background: #fff; color: #4a5468; font: 500 1rem/1.3 var(--sans); padding: 13px 16px; clip-path: inset(0 100% 0 0); transition: clip-path .5s cubic-bezier(.3, .7, .3, 1); }
+.wired .wire { clip-path: inset(0); }
+.wired .sketch { opacity: 0; }
+.wire u { display: block; height: 10px; margin-top: 11px; border-radius: 5px; background: #d5dbe6; }
+.wire .ring { display: flex; gap: 5px; margin-bottom: 4px; }
+.wire .ring i { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #a9b2c4; }
+.wire svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.b3 .wire { display: grid; place-items: center; padding: 0; background: #d5dbe6; }
+.note { position: absolute; z-index: 3; left: -14px; right: -14px; top: 30px; padding: 13px 18px; border-radius: 20px; background: #fff; color: #10182b; box-shadow: 0 18px 44px -10px #0008; opacity: 0; transform: translateY(-34px) scale(.96); transition: opacity .35s, transform .55s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; font-size: 1rem; line-height: 1.35; }
+.note b { display: block; font-weight: 700; }
+.story[data-stage="3"] .note { opacity: 1; transform: none; transition-delay: .35s; }
+.block:disabled { cursor: default; }
+.instant, .instant * { transition: none !important; }
+.m0 { background: var(--c0); color: var(--c0t); padding: 15px 18px; box-shadow: var(--c-line); }
+.m0 b { display: block; font: 700 1.5rem/1.1 var(--app-font); margin: 4px 0 6px; }
+.m1 { background: var(--c1); color: var(--c1t); padding: 13px 16px; box-shadow: var(--c-line); }
+.dots { display: flex; gap: 5px; margin-bottom: 9px; }
+.dots i { width: 38px; height: 38px; border-radius: 50%; background: var(--on); color: var(--on-t); display: grid; place-items: center; font: 700 .8rem/1 var(--sans); }
+.dots i.off { background: transparent; color: var(--c1t); box-shadow: inset 0 0 0 2px var(--on); }
+.m2 { background: var(--c2); color: #fff; }
+.m2 b { position: absolute; left: 16px; bottom: 11px; font: 700 1rem/1.2 var(--app-font); }
+.m3 { background: var(--c3); color: var(--c3t); display: grid; place-items: center; font: 700 1.1rem/1 var(--app-font); }
+
+[data-look="coach"] { --app-font: "Onest", sans-serif; --round: 16px; --frame: #0a1022; --app: #fff; --app-text: #10182b; --c0: #1d2b9a; --c0t: #fff; --c1: #eaeefb; --c1t: #10182b; --on: #1d2b9a; --on-t: #fff; --c2: #28324a; --c3: #10182b; --c3t: #fff; --c-line: none; }
+[data-look="yoga"] { --app-font: "M PLUS Rounded 1c", sans-serif; --round: 26px; --frame: #fff; --app: #fff5f2; --app-text: #3a3384; --c0: #5750a6; --c0t: #fff; --c1: #fbe0e4; --c1t: #3a3384; --on: #a94874; --on-t: #fff; --c2: #d98fb0; --c3: #3a3384; --c3t: #fff; --c-line: none; }
+[data-look="run"] { --app-font: "Tilt Neon", sans-serif; --round: 14px; --frame: #6dffa0; --app: #05060c; --app-text: #b0ffca; --c0: #0a1622; --c0t: #a9d8ff; --c1: #0a1a12; --c1t: #b0ffca; --on: #6dffa0; --on-t: #04140a; --c2: #0a0f1c; --c3: #6dffa0; --c3t: #04140a; --c-line: inset 0 0 0 1.5px currentColor; }
+[data-look="team"] { --app-font: "Big Shoulders Display", Impact, sans-serif; --round: 6px; --frame: #fff; --app: #0f2a1a; --app-text: #fff; --c0: #ffdc2e; --c0t: #10291a; --c1: #fff; --c1t: #10291a; --on: #146636; --on-t: #fff; --c2: #187040; --c3: #ffdc2e; --c3t: #10291a; --c-line: none; }
+[data-look="team"] .made, [data-look="team"] .title .real { text-transform: uppercase; font-size: 1.2rem; }
+[data-look="team"] .m0 { padding-block: 12px; }
+[data-look="team"] .m0 b { font-size: 1.95rem; font-weight: 900; margin: 2px 0 3px; }
+[data-look="team"] .title .real { font-size: 1.7rem; }
+[data-look="team"] .m2 b, [data-look="team"] .m3 { font-size: 1.35rem; font-weight: 900; }
+[data-look="run"] .phone.done { box-shadow: 0 0 46px #1fdc6377; }
+
+/* ---------- The rest of the page stays quiet ---------- */
+section.plain { padding-block: 76px; }
+@media (min-width: 760px) { section.plain { padding-block: 116px; } }
+h2 { font-weight: 600; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.1; letter-spacing: -0.035em; max-width: 20ch; text-wrap: balance; }
+h3 { font-weight: 600; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.015em; }
+.soft { color: var(--soft); }
+/* Why an app: the same evening, first as a group chat, then as an app */
+.why { padding-top: 40px !important; }
+.why-top { display: grid; gap: 40px; }
+.why-top .soft { margin-top: 18px; max-width: 44ch; }
+.switch { display: inline-flex; margin-top: 28px; padding: 5px; border-radius: 16px; background: #dbe1ec; }
+.switch button { border: 0; background: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; cursor: pointer; }
+.switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
+.evening { position: relative; height: 430px; max-width: 560px; width: 100%; justify-self: center; }
+.say { position: absolute; left: var(--l); top: var(--t); max-width: 74%; padding: 11px 17px; border-radius: 20px 20px 20px 5px; background: #fff; box-shadow: 0 6px 18px -8px #10182b40; font-weight: 500; line-height: 1.35; rotate: var(--r, 0deg); transition: transform .55s cubic-bezier(.5, 0, .3, 1), opacity .4s; transition-delay: calc(var(--i) * 45ms); }
+.say.me { background: var(--ink); color: #fff; border-radius: 20px 20px 5px 20px; }
+.why[data-on="1"] .say { transform: translate(var(--tx), var(--ty)) scale(.25); opacity: 0; }
+.answer { position: absolute; inset: 50% auto auto 50%; width: min(100%, 390px); translate: -50% -50%; display: grid; gap: 14px; opacity: 0; transform: scale(.9); transition: opacity .35s, transform .6s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; }
+.why[data-on="1"] .answer { opacity: 1; transform: none; transition-delay: .4s; }
+.ping { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center; padding: 14px 18px; border-radius: 22px; background: #fff; box-shadow: 0 24px 50px -22px #10182b80; line-height: 1.35; }
+.ping i { width: 46px; height: 46px; border-radius: 12px; background: #187040; display: grid; place-items: center; }
+.ping i svg { width: 26px; height: 26px; }
+.ping b { display: block; font-weight: 700; }
+.card { padding: 22px; border-radius: 22px; background: #187040; color: #fff; box-shadow: 0 24px 50px -22px #10182b80; }
+.card strong { display: block; font: 900 2.7rem/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; margin: 2px 0 16px; }
+.card .dots { flex-wrap: wrap; margin-bottom: 10px; }
+.card .dots i { background: #ffdc2e; color: #10291a; font-style: normal; }
+.card .dots i.off { background: none; color: #fff; box-shadow: inset 0 0 0 2px #ffffff80; }
+.gains { display: grid; gap: 34px; margin-top: 64px; }
+.gains h3 { font-size: 1.35rem; }
+.gains p { margin-top: 8px; max-width: 44ch; }
+@media (min-width: 640px) { .gains { grid-template-columns: 1fr 1fr; column-gap: 56px; } }
+@media (min-width: 960px) { .why-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; } .gains { grid-template-columns: repeat(4, 1fr); column-gap: 36px; margin-top: 76px; } }
+
+/* My apps: every app gets its own world */
+.apps-intro { padding-block: 76px 44px; }
+.apps-intro p { margin-top: 16px; max-width: 48ch; }
+@media (min-width: 760px) { .apps-intro { padding-block: 116px 56px; } }
+.world { position: relative; overflow: hidden; isolation: isolate; --focus: currentColor; }
+.world .wrap { display: grid; gap: 24px; padding-block: 64px 0; }
+.app-name { display: flex; align-items: center; gap: 14px; font-size: 1.35rem; }
+.app-name img { width: 58px; height: 58px; border-radius: 14px; }
+.world .claim { margin-top: 26px; font-weight: 600; font-size: clamp(2.3rem, 5vw, 3.9rem); line-height: 1.05; letter-spacing: -0.04em; max-width: 12ch; text-wrap: balance; }
+.world .about { margin-top: 18px; max-width: 44ch; font-size: 1.125rem; color: var(--w-soft); }
+.feats { list-style: none; padding: 0; margin-top: 26px; display: grid; gap: 6px; justify-items: start; }
+.feats button { border: 0; background: none; padding: 10px 16px; margin-left: -16px; border-radius: 12px; text-align: left; font-weight: 600; cursor: pointer; color: var(--w-soft); }
+.feats button[aria-pressed="true"] { background: var(--w-pill); color: var(--w-pill-text); }
+.world .btn { margin-top: 26px; background: var(--w-btn); color: var(--w-btn-text); }
+.world .state { margin-top: 14px; color: var(--w-soft); font-size: 1rem; }
+.fan { position: relative; height: min(118vw, 560px); margin-inline: calc(-1 * var(--edge)); }
+.fan button { position: absolute; left: 50%; top: 24px; width: min(52vw, 258px); padding: 0; border: 7px solid var(--w-frame); border-radius: 40px; background: var(--w-frame); overflow: hidden; cursor: pointer; box-shadow: 0 40px 70px -30px #000c; transition: transform .6s cubic-bezier(.3, .8, .3, 1), filter .4s; }
+.fan img { display: block; width: 100%; height: auto; aspect-ratio: 720 / 1539; object-fit: cover; border-radius: 32px; }
+.fan button[data-at="0"] { transform: translateX(-50%); z-index: 3; }
+.fan button[data-at="1"] { transform: translateX(8%) translateY(44px) rotate(7deg) scale(.9); z-index: 2; filter: brightness(.72); }
+.fan button[data-at="2"] { transform: translateX(-108%) translateY(44px) rotate(-7deg) scale(.9); z-index: 1; filter: brightness(.72); }
+@media (min-width: 960px) {
+  .world .wrap { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 56px; align-items: center; padding-block: 0; min-height: 700px; }
+  .world .text { padding-block: 72px; }
+  .fan { height: 700px; margin: 0; align-self: end; }
+  .fan button { width: 292px; top: 62px; border-radius: 46px; } .fan img { border-radius: 38px; }
+}
+/* Neighbours overlap by 2px, so no hairline shows between them. */
+.dusk, .ink-in, .w-onedone { margin-bottom: -2px; }
+.contact, .world { position: relative; }
+.stars { position: absolute; left: 50%; bottom: -64px; width: max(100%, 1100px); height: 300px; transform: translateX(-50%); -webkit-mask-image: linear-gradient(transparent 8%, #000 60%, transparent); mask-image: linear-gradient(transparent 8%, #000 60%, transparent); }
+#apps { overflow-x: clip; }
+.dusk { position: relative; z-index: 1; pointer-events: none; height: 52vh; background: linear-gradient(#f1f4f9 0%, #dbe2f0 13%, #a9b6d6 31%, #6274ab 50%, #2b3d78 68%, #101d47 85%, #070d1f 100%); }
+.w-onedone { background: radial-gradient(60% 38% at 74% 42%, #0c4a2c 0%, #0c4a2c80 45%, #0c4a2c00 100%), radial-gradient(52% 30% at 28% 33%, #10275ecc 0%, #10275e66 45%, #10275e00 100%), linear-gradient(#070d1f, #050a12 40%); color: #fff; --w-soft: #b9c9c4; --w-pill: #55d49a; --w-pill-text: #04140c; --w-btn: #fff; --w-btn-text: #04140c; --w-frame: #20262b; }
+.w-laing { padding-bottom: 90px; background: linear-gradient(#e6f4f8 0%, #cbe5ee 38%, #d6e9f1 62%, #f1f4f9 100%); color: #0c2a3d; --w-soft: #34566a; --w-pill: #0b5c86; --w-pill-text: #fff; --w-frame: #10202b; }
+.w-laing .fan button { box-shadow: 0 40px 60px -30px #0c2a3d99; }
+.w-laing .fan button:not([data-at="0"]) { filter: brightness(.9); }
+.w-laing .feats { margin-bottom: 26px; }
+@media (min-width: 960px) {
+  .w-laing .wrap { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 72px; }
+  .w-laing .text { order: 2; }
+}
+.w-onedone .ridge { display: block; position: relative; z-index: -1; left: 50%; width: max(100%, 1100px); height: 520px; margin-top: -250px; transform: translateX(-50%); }
+#questions { padding-top: 40px; }
+.faq { display: grid; gap: 32px; }
+@media (min-width: 960px) { .faq { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 72px; } }
+.faq details { border-bottom: 1px solid #d5dbe6; }
+.faq summary { padding: 20px 40px 20px 0; font-weight: 600; font-size: 1.15rem; cursor: pointer; list-style: none; position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: ""; position: absolute; right: 8px; top: 50%; width: 10px; height: 10px; border: solid var(--ink); border-width: 0 2.5px 2.5px 0; transform: translateY(-70%) rotate(45deg); }
+.faq details[open] summary::after { transform: translateY(-25%) rotate(225deg); }
+.faq details p { padding-bottom: 22px; max-width: 58ch; }
+
+.ink-in { height: 46vh; background: linear-gradient(#f1f4f9 0%, #dfe4f4 14%, #b3bce6 34%, #7480cc 55%, #3f4db0 76%, #2433a0 91%, #1d2b9a 100%); }
+.contact { background: linear-gradient(var(--ink) 55%, var(--ink-deep)); color: #fff; --focus: #fff; padding-top: 24px !important; }
+.contact .grid { display: grid; gap: 40px; }
+@media (min-width: 960px) { .contact .grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 72px; } }
+.contact .intro { margin-top: 18px; max-width: 40ch; color: #dfe4ff; }
+form { display: grid; gap: 22px; }
+.pair { display: grid; gap: 22px; }
+@media (min-width: 620px) { .pair { grid-template-columns: 1fr 1fr; } }
+label { display: block; font-weight: 600; margin-bottom: 8px; }
+input, textarea, select { width: 100%; padding: 13px 14px; border: 2px solid transparent; border-radius: 10px; background: #fff; color: var(--text); }
+select { appearance: none; background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%231d2b9a' stroke-width='2'%3E%3Cpath d='M1 1l5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center / 12px; }
+textarea { min-height: 132px; resize: vertical; }
+[aria-invalid="true"] { border-color: #ff8fa6; }
+.error { display: none; margin-top: 8px; font-weight: 500; color: #ffd3db; }
+[aria-invalid="true"] ~ .error { display: block; }
+.contact .btn { background: #fff; color: var(--ink); justify-self: start; }
+.contact .btn:hover { background: #e6eaff; }
+.contact .btn:disabled { opacity: .7; cursor: default; }
+.problem { margin-top: 16px; font-weight: 500; color: #ffd3db; }
+.fine { margin-top: 16px; font-size: 1rem; color: #dfe4ff; }
+.sent { font-size: 1.25rem; max-width: 44ch; }
+.sent:focus { outline: none; }
+footer { position: relative; margin-top: -2px; background: var(--ink-deep); color: #dfe4ff; padding-block: 28px; --focus: #fff; }
+footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+[hidden] { display: none !important; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+</style>
+</head>
+<body>
+
+<div class="story" id="story" data-stage="0" data-look="coach">
+  <div class="back" aria-hidden="true"><div><div class="scene s-draft"></div><div class="scene s-coach"></div><div class="scene s-yoga"></div><div class="scene s-run"></div><div class="scene s-team"></div></div></div>
+  <header class="wrap top">
+    <a class="brand" href="#story">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3h7a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-7z" fill="currentColor"/><path d="M16 3.400C13 3 10.500 3 8.800 3.400 5 4 3.600 6.500 3.300 9.500 3 14 3 18.500 3.400 23c.3 3.500 2.400 5.500 6 5.800 2.200.2 4.400.2 6.600 0" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
+      SketchToTap
+    </a>
+    <nav class="links" aria-label="Main"><a href="#how">How it works</a><a href="#why">Why an app</a><a href="#apps">My apps</a><a href="#questions">Questions</a><a href="#contact">Contact</a></nav>
+  </header>
+
+  <div class="wrap stage">
+    <section class="panel words" data-step="0">
+      <h1><span class="dream">Your idea.</span> <span class="build">Ready to tap.</span></h1>
+      <div class="start">
+      <p class="lead">Got an app in mind but don’t know how to make it? I design it, build it and keep it running, so you can focus on your people.</p>
+      <a class="btn" href="#contact">Tell me your idea</a>
+      <p class="watch">scroll and watch it get built <svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 8 1 17 1 27"/><path d="M5 22c3 2 6 5 8 8 2-4 4-6 8-8"/></svg></p>
+      </div>
+    </section>
+
+    <div class="demo">
+      <div class="rig">
+        <p class="hint">tap the sketch <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8c10-5 20 0 22 20"/><path d="M18 22c3 2 5 4 7 7 1-4 3-6 6-8"/></svg></p>
+      <div class="phone" id="phone" role="group" aria-label="Example app, drawn as a sketch. Each button turns one part into a finished app.">
+        <div class="title" aria-hidden="true"><span class="drawn"></span><span class="real"></span></div>
+        <button class="block b0" type="button" aria-pressed="false"></button>
+        <button class="block b1" type="button" aria-pressed="false"></button>
+        <button class="block b2" type="button" aria-pressed="false"></button>
+        <button class="block b3" type="button" aria-pressed="false"></button>
+      </div>
+        <p class="note" aria-hidden="true"><b id="note-title"></b><span id="note-text"></span></p>
+        <p class="cap" id="cap"></p>
+      </div>
+      <p class="sr" id="say" aria-live="polite"></p>
+    </div>
+
+    <section class="panel draft" data-step="1" id="how">
+      <h2 class="big">First, you see it.</h2>
+      <p class="lead">You tell me your idea. I turn it into a draft you can tap through on your phone, for a small fixed price. If it isn’t what you want, you can stop there.</p>
+    </section>
+
+    <section class="panel" data-step="2">
+      <h2 class="big look-type">Then I build it.</h2>
+      <p class="lead">You get the real app, in a look that fits you. You always talk to me, the person who builds it, and you know the full price before I start.</p>
+      <div class="pick" role="group" aria-labelledby="pick-label">
+        <p id="pick-label">Every app can look different. Try one:</p>
+        <div class="tiles">
+        <button class="tile t-coach" type="button" data-look="coach" aria-pressed="true">Coach</button>
+        <button class="tile t-yoga" type="button" data-look="yoga" aria-pressed="false">Yoga studio</button>
+        <button class="tile t-run" type="button" data-look="run" aria-pressed="false">Run club</button>
+        <button class="tile t-team" type="button" data-look="team" aria-pressed="false">Team</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-step="3">
+      <h2 class="big look-type">And it keeps getting better.</h2>
+      <p class="lead">Phones change, and so do your plans. For a monthly fee I take care of updates, fix bugs and make small changes.</p>
+    </section>
+  </div>
+</div>
+
+<main>
+  <section class="plain why" id="why" data-on="0">
+    <div class="wrap">
+      <div class="why-top">
+        <div>
+          <h2>Say it once. Everyone knows.</h2>
+          <p class="soft">Practice moves to 6 PM. In a group chat, that’s where the questions start. In your own app, it’s one tap, and the right people get it on their phone.</p>
+          <div class="switch" role="group" aria-label="Compare">
+            <button type="button" data-set="0" aria-pressed="true">Group chat</button>
+            <button type="button" data-set="1" aria-pressed="false">Your own app</button>
+          </div>
+        </div>
+        <div class="evening" id="evening" role="img" aria-label="A group chat full of questions about when practice starts.">
+          <span class="say me" style="--l:38%;--t:0;--i:0;--tx:-60px;--ty:180px">Practice moves to 6 today!</span>
+          <span class="say" style="--l:0%;--t:13%;--i:1;--r:-1.5deg;--tx:120px;--ty:130px">wait, is it still on?</span>
+          <span class="say" style="--l:30%;--t:25%;--i:2;--r:1deg;--tx:20px;--ty:80px">I thought 5:30??</span>
+          <span class="say" style="--l:4%;--t:38%;--i:3;--r:.8deg;--tx:110px;--ty:20px">Which field?</span>
+          <span class="say" style="--l:48%;--t:45%;--i:4;--r:-1.2deg;--tx:-80px;--ty:0px">can’t make it, sorry</span>
+          <span class="say" style="--l:8%;--t:58%;--i:5;--r:-.6deg;--tx:90px;--ty:-50px">who else can’t come?</span>
+          <span class="say me" style="--l:46%;--t:70%;--i:6;--r:1deg;--tx:-70px;--ty:-100px">6 PM, field 2. See above!</span>
+          <span class="say" style="--l:2%;--t:83%;--i:7;--r:1.4deg;--tx:120px;--ty:-150px">sorry, just saw this. what time?</span>
+          <div class="answer">
+            <div class="ping"><i><svg viewBox="0 0 26 26" fill="none" stroke="#ffdc2e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="10"/><path d="M13 7v6l4 3"/></svg></i><span><b>Practice moved to 6 PM</b>Field 2. Can you make it?</span></div>
+            <div class="card">Tonight<strong>6 PM, field 2</strong><span class="dots"><i>MJ</i><i>AL</i><i>TK</i><i>RS</i><i>+5</i><i class="off">3</i></span>9 are coming, 3 can’t make it</div>
+          </div>
+        </div>
+      </div>
+      <div class="gains">
+        <div><h3>Less back and forth</h3><p class="soft">Times, plans and changes are in one place. People look them up instead of asking you.</p></div>
+        <div><h3>You reach people directly</h3><p class="soft">A message from your app lands on their phone. No feed decides who gets to see it.</p></div>
+        <div><h3>It carries your name</h3><p class="soft">Your icon is on their home screen, next to the apps they open every day.</p></div>
+        <div><h3>It can earn money</h3><p class="soft">Offer plans, classes or memberships in the same place where people already follow you.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="apps">
+    <div class="wrap apps-intro">
+      <h2>Apps I’ve made</h2>
+      <p class="soft">Each one looks and works the way its people need it.</p>
+    </div>
+
+    <div class="dusk" aria-hidden="true"><svg class="stars" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" fill="#fff"><circle cx="544" cy="171" r="1.1" opacity="0.6"/><circle cx="543" cy="251" r="0.9" opacity="0.6"/><circle cx="228" cy="158" r="1.7" opacity="0.95"/><circle cx="734" cy="70" r="1.1" opacity="0.6"/><circle cx="368" cy="44" r="1.7" opacity="0.8"/><circle cx="759" cy="181" r="1.1" opacity="0.6"/><circle cx="1148" cy="197" r="1.3" opacity="0.6"/><circle cx="991" cy="37" r="0.8" opacity="0.6"/><circle cx="234" cy="85" r="0.8" opacity="0.95"/><circle cx="928" cy="108" r="1.3" opacity="0.8"/><circle cx="1004" cy="160" r="1.7" opacity="0.45"/><circle cx="110" cy="197" r="1.1" opacity="0.45"/><circle cx="1187" cy="289" r="0.8" opacity="0.8"/><circle cx="845" cy="105" r="0.9" opacity="0.6"/><circle cx="615" cy="28" r="1.3" opacity="0.45"/><circle cx="11" cy="77" r="0.8" opacity="0.95"/><circle cx="479" cy="40" r="1.7" opacity="0.95"/><circle cx="408" cy="104" r="0.8" opacity="0.8"/><circle cx="149" cy="87" r="0.8" opacity="0.6"/><circle cx="23" cy="146" r="1.1" opacity="0.95"/><circle cx="538" cy="71" r="1.7" opacity="0.95"/><circle cx="463" cy="127" r="0.9" opacity="0.95"/><circle cx="11" cy="253" r="1.3" opacity="0.8"/><circle cx="369" cy="259" r="0.9" opacity="0.95"/><circle cx="231" cy="289" r="1.3" opacity="0.8"/><circle cx="1177" cy="78" r="1" opacity="0.45"/><circle cx="445" cy="188" r="0.9" opacity="0.45"/><circle cx="688" cy="254" r="0.9" opacity="0.8"/><circle cx="279" cy="185" r="1.7" opacity="0.45"/><circle cx="234" cy="220" r="1.3" opacity="0.8"/><circle cx="313" cy="242" r="1.3" opacity="0.8"/><circle cx="1106" cy="284" r="0.9" opacity="0.8"/><circle cx="251" cy="24" r="1" opacity="0.45"/><circle cx="65" cy="96" r="1.3" opacity="0.6"/><circle cx="437" cy="261" r="1" opacity="0.95"/><circle cx="51" cy="25" r="1" opacity="0.95"/><circle cx="837" cy="280" r="0.8" opacity="0.6"/><circle cx="62" cy="273" r="1.7" opacity="0.45"/><circle cx="1090" cy="115" r="1.7" opacity="0.8"/><circle cx="1022" cy="275" r="0.8" opacity="0.6"/><circle cx="698" cy="184" r="0.8" opacity="0.6"/><circle cx="313" cy="132" r="1" opacity="0.45"/><circle cx="895" cy="28" r="1.3" opacity="0.45"/><circle cx="114" cy="26" r="1.7" opacity="0.95"/><circle cx="179" cy="185" r="1.3" opacity="0.45"/><circle cx="796" cy="74" r="1.1" opacity="0.8"/></svg></div>
+    <div class="world w-onedone">
+      <div class="wrap">
+        <div class="text">
+          <h3 class="app-name"><img src="assets/onedone-icon.webp" alt="" width="58" height="58">ONEdone</h3>
+          <p class="claim">The to-do list that climbs</p>
+          <p class="about">It shows you one task at a time. Every task you finish takes you higher, past the Eiffel Tower and up to Everest.</p>
+          <ul class="feats">
+            <li><button type="button" data-shot="0" aria-pressed="true">Watch your climb grow</button></li>
+            <li><button type="button" data-shot="1" aria-pressed="false">Just talk, Buddy writes the list</button></li>
+            <li><button type="button" data-shot="2" aria-pressed="false">Only one task on screen</button></li>
+          </ul>
+          <a class="btn" href="https://apps.apple.com/us/app/onedone-live-task/id6837410316">See it on the App Store</a>
+          <p class="state">For iPhone. Free to start, no ads, no account.</p>
+        </div>
+        <div class="fan">
+          <button type="button" data-shot="0" data-at="0"><img src="assets/onedone-higher.webp" width="720" height="1539" alt="ONEdone: the climb so far, 2,850 meters, higher than the Burj Khalifa"></button>
+          <button type="button" data-shot="1" data-at="1"><img src="assets/onedone-buddy.webp" width="720" height="1565" alt="ONEdone: Buddy has heard four tasks and offers to add them"></button>
+          <button type="button" data-shot="2" data-at="2"><img src="assets/onedone-aurora.webp" width="720" height="1539" alt="ONEdone: one task on the start page, with Buddy landing by parachute"></button>
+        </div>
+      </div>
+      <svg class="ridge" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f2a"/><stop offset=".55" stop-color="#11303d"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17394a"/><stop offset=".55" stop-color="#24566a"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a697d"/><stop offset=".55" stop-color="#5b8c9f"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ea9ba"/><stop offset=".55" stop-color="#a3c6d3"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d8e3"/><stop offset=".55" stop-color="#d2e8ef"/></linearGradient><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dceef4"/><stop offset=".55" stop-color="#e6f4f8"/></linearGradient></defs><path fill="url(#g0)" d="M0 170L120 96l84 48L336 40l110 84 92-46 128 78 126-108 142 96 104-62 134 90 116-58 152 76V520H0z"/><path fill="url(#g1)" d="M0 238l150-66 128 52 176-84 142 74 186-58 166 70 150-66 178 74 164-52v338H0z"/><path fill="url(#g2)" d="M0 292c120-54 210-52 330-10s230 12 340-22 230-26 350 14 260 34 420-14v260H0z"/><path fill="url(#g3)" d="M0 352c160-46 280-32 420-4s260 8 400-18 300-16 620 20v170H0z"/><path fill="url(#g4)" d="M0 408c200-34 380-22 560-4s400-26 880 2v114H0z"/><path fill="url(#g5)" d="M0 458c260-26 480-14 720-4s460-16 720 0v66H0z"/></svg>
+    </div>
+    <div class="world w-laing">
+      <div class="wrap">
+        <div class="text">
+          <h3 class="app-name"><img src="assets/laing-icon.webp" alt="" width="58" height="58">Laing Innotech</h3>
+          <p class="claim">Your desk moves with one tap</p>
+          <p class="about">The app for height-adjustable desks with a Laing controller. It moves the desk, remembers your heights and works with Siri, in eight languages.</p>
+          <ul class="feats">
+            <li><button type="button" data-shot="0" aria-pressed="true">Up, down or straight to your height</button></li>
+            <li><button type="button" data-shot="1" aria-pressed="false">A nudge when it’s time to stand up</button></li>
+            <li><button type="button" data-shot="2" aria-pressed="false">A little helper that knows the desk</button></li>
+          </ul>
+          <p class="state">Developed for Laing Innotech. The all-new version 3.0 is coming to the App Store soon.</p>
+        </div>
+        <div class="fan">
+          <button type="button" data-shot="0" data-at="0"><img src="assets/laing-desk.webp" width="720" height="1565" alt="Laing Innotech app: the desk at 112.5 centimeters, with buttons for up and down"></button>
+          <button type="button" data-shot="1" data-at="1"><img src="assets/laing-activity.webp" width="720" height="1539" alt="Laing Innotech app: standing time today and the daily goal"></button>
+          <button type="button" data-shot="2" data-at="2"><img src="assets/laing-helper.webp" width="720" height="1539" alt="Laing Innotech app: the desk helper answers questions"></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="plain" id="questions">
+    <div class="wrap faq">
+      <h2>Good to know before you start</h2>
+      <div>
+        <details open><summary>What does it cost?</summary><p class="soft">You get a fixed price before I start. The draft comes first and costs only a small part, so you see your app before you decide on the rest.</p></details>
+        <details><summary>I’m not technical. Is that a problem?</summary><p class="soft">No. Tell me in your own words what should happen in your app. I take care of the technical part.</p></details>
+        <details><summary>Who does the app belong to?</summary><p class="soft">You. It is published under your name, in your own App Store and Google Play accounts. I help you set them up.</p></details>
+        <details><summary>How long does it take?</summary><p class="soft">That depends on the app. You get a date together with the price. I build one app at a time, so yours doesn’t compete with five others.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <div class="ink-in" aria-hidden="true"></div>
+  <section class="plain contact" id="contact">
+    <div class="wrap grid">
+      <div>
+        <h2>What’s your dream app?</h2>
+        <p class="intro">One sentence is enough. I read every message myself and write back by email.</p>
+      </div>
+      <div>
+        <!-- The Web3Forms access key below is meant to be public. -->
+        <form id="form" action="https://api.web3forms.com/submit" method="post">
+          <input type="hidden" name="access_key" value="1e05bfe3-afad-42d2-95bc-8ed2431af154">
+          <input type="hidden" name="subject" value="New app idea from sketchtotap.com">
+          <div hidden><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <div><label for="idea">Your idea</label><textarea id="idea" name="idea" required aria-describedby="idea-error"></textarea><p class="error" id="idea-error">Write a few words about your idea.</p></div>
+          <div><label for="look">Which look comes closest?</label>
+            <select id="look" name="look"><option value="">Not sure yet</option><option value="coach">Clear, like the coach app</option><option value="yoga">Soft, like the yoga app</option><option value="run">Glowing, like the run club app</option><option value="team">Bold, like the team app</option></select></div>
+          <div class="pair">
+            <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="error" id="name-error">Enter your name.</p></div>
+            <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="error" id="email-error">Enter an email address I can reply to.</p></div>
+          </div>
+          <div>
+            <button class="btn" type="submit" id="send">Send my idea</button>
+            <p class="problem" id="problem" role="alert" hidden></p>
+            <p class="fine">I use your details only to answer you. <a href="privacy.html">Privacy policy</a></p>
+          </div>
+        </form>
+        <p class="sent" id="sent" tabindex="-1" hidden></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap">
+  <p>SketchToTap, Ohio, USA</p>
+  <p><a href="mailto:andreas.laing@onedone.us">andreas.laing@onedone.us</a></p>
+  <p><a href="privacy.html">Privacy policy</a></p>
+</div></footer>
+
+<script>
+(function () {
+  var pen = 'fill="none" stroke="#1d2b9a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"';
+  var S0 = '<svg viewBox="0 0 280 112" preserveAspectRatio="none" ' + pen + '><path d="M16 56c40-3 90 2 150-1"/><path d="M16 74c30 2 60-2 104 1"/><path d="M16 92c20-2 50 1 72 0"/><path d="M214 50c12-9 34-5 36 12s-14 26-27 22-20-24-9-34z"/><path d="M232 56l1 12 9 5"/></svg>';
+  var S1 = '<svg viewBox="0 0 280 98" ' + pen + '><path d="M32 52c10-3 18 4 17 14s-10 16-19 13-13-22 2-27z"/><path d="M76 51c11-2 18 7 16 16s-12 14-20 11-11-24 4-27z"/><path d="M120 53c10-4 18 4 17 13s-9 16-18 14-14-22 1-27z"/><path d="M164 51c10-2 19 6 17 16s-11 14-19 12-13-24 2-28z"/><path d="M208 53c10-3 18 5 16 15s-10 14-18 11-12-23 2-26z"/></svg>';
+  var play = function (c) { return '<circle cx="140" cy="66" r="23" fill="#fff"/><path d="M133 55v22l18-11z" fill="' + c + '"/>'; };
+  var sk = function (p) { return '<svg viewBox="0 0 280 146" ' + pen + '>' + p + '</svg>'; };
+  var art = function (p) { return '<svg viewBox="0 0 280 146" preserveAspectRatio="xMidYMid slice">' + p + '</svg>'; };
+  var tri = '<path d="M112 56c1 18 0 36 2 56 16-9 32-17 48-29-16-9-33-17-50-27z"/>';
+
+  // Four example apps. Same four parts, four different looks.
+  var LOOKS = {
+    coach: { note: ['Update 1.1', 'New: a rest timer between sets'], say: 'coach app', drawn: 'my coaching app', real: 'Today',
+      next: ['what do I train today?', 'Today’s workout', 'Upper body, 40 min', '6 exercises'],
+      row: ['my week', ['M', 'T', 'W', 'T', 'F'], 3, '3 of 5 workouts done'],
+      media: ['show me how', sk(tri), art('<g fill="#6f83d9"><rect x="66" y="58" width="148" height="16" rx="4"/><rect x="44" y="34" width="22" height="64" rx="7"/><rect x="26" y="46" width="14" height="40" rx="6"/><rect x="214" y="34" width="22" height="64" rx="7"/><rect x="240" y="46" width="14" height="40" rx="6"/></g>' + play('#1d2b9a')), 'Dumbbell row, 2 min'],
+      send: ['ask my coach!', 'Message my coach'] },
+    yoga: { note: ['Update 1.1', 'New: a waitlist for full classes'], say: 'yoga studio app', drawn: 'my studio app', real: 'Studio',
+      next: ['when is my class?', 'Next class', 'Evening flow, 7 PM', 'Room 1, mats are there'],
+      row: ['who’s in?', ['MJ', 'AL', 'TK', '', ''], 3, '2 spots left'],
+      media: ['breathing video', sk(tri), art('<circle cx="140" cy="66" r="50" fill="#ffd0a8"/><path d="M0 112c50-40 90-34 140-8s100 14 140-14v56H0z" fill="#a4507f"/>' + play('#a94874')), 'Breathing, 5 min'],
+      send: ['book it!', 'Save my spot'] },
+    run: { note: ['Update 1.1', 'New: see who runs your pace'], say: 'run club app', drawn: 'my run club', real: 'Run club',
+      next: ['where do we meet?', 'Tonight', 'Night run, 9 PM', '5 miles, easy pace'],
+      row: ['who’s running?', ['MJ', 'AL', 'TK', 'RS', '+9'], 5, '13 runners are in'],
+      media: ['the route', sk('<path d="M34 118c30-10 26-46 58-50s40 34 72 26 24-46 60-52"/><path d="M218 34l8 8M226 34l-8 8"/>'), art('<g stroke="#1d3350" stroke-width="2"><path d="M0 40h280M0 84h280M56 0v146M128 0v146M206 0v146"/></g><path d="M30 104c30-8 26-48 58-52s40 34 72 26 24-44 74-46" fill="none" stroke="#6dffa0" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="104" r="7" fill="#a9d8ff"/><circle cx="234" cy="32" r="7" fill="#6dffa0"/>'), 'Tonight’s route'],
+      send: ['count me in!', 'I’m in'] },
+    team: { note: ['Update 1.1', 'New: a carpool list for away games'], say: 'team app', drawn: 'my team app', real: 'Team',
+      next: ['when is practice?', 'Next practice', 'Tuesday, 5:30 PM', 'Field 2, bring water'],
+      row: ['who’s coming??', ['MJ', 'AL', 'TK', 'RS', '+5'], 5, '9 of 12 are coming'],
+      media: ['drill video', sk(tri + '<path d="M20 124c14-8 24-10 36-4M224 40c12 2 22 8 30 18M246 58l9 1 0-9"/>'), art('<g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"><path d="M140 0v146"/><circle cx="140" cy="66" r="38"/><path d="M0 28h38v80H0M280 28h-38v80h38"/></g><g fill="none" stroke="#ffdc2e" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"><path d="M68 94L112 24M168 24l44 70"/></g><g fill="#ffdc2e"><circle cx="64" cy="100" r="7"/><circle cx="140" cy="15" r="7"/><circle cx="216" cy="100" r="7"/></g>' + play('#146636')), 'Triangle passing, 4 min'],
+      send: ['message everyone!', 'Message the team'] }
+  };
+
+  var story = document.getElementById('story'), phone = document.getElementById('phone');
+  var blocks = [].slice.call(phone.querySelectorAll('.block'));
+  var tiles = [].slice.call(document.querySelectorAll('.tile'));
+  var cap = document.getElementById('cap'), say = document.getElementById('say'), hint = document.querySelector('.hint');
+  var CAPS = ['Your idea', 'Your draft', 'Your app', 'Your app, a little better'];
+  var timers = [], touched = false, stage = 0, tapped = [false, false, false, false];
+  var layers = function (sketch, wire, n, made) { return '<span class="layer sketch" aria-hidden="true">' + sketch + '</span><span class="layer wire" aria-hidden="true">' + wire + '</span><span class="layer made m' + n + '" aria-hidden="true">' + made + '</span>'; };
+  var CROSS = '<svg viewBox="0 0 280 146" preserveAspectRatio="none" fill="none" stroke="#c3cbd9" stroke-width="1.5"><path d="M0 0l280 146M280 0L0 146"/></svg><svg viewBox="0 0 280 146" fill="#fff" stroke="#8a94aa" stroke-width="1.500"><circle cx="140" cy="73" r="24"/><path d="M133 62v22l18-11z"/></svg>';
+
+  function draw(name) {
+    var L = LOOKS[name];
+    phone.querySelector('.drawn').textContent = L.drawn;
+    phone.querySelector('.real').textContent = L.real;
+    var dots = L.row[1].map(function (t, i) { return '<i' + (i < L.row[2] ? '' : ' class="off"') + '>' + t + '</i>'; }).join('');
+    blocks[0].innerHTML = layers(L.next[0] + S0, L.next[1] + '<u style="width:78%"></u><u style="width:52%"></u>', 0, L.next[1] + '<b>' + L.next[2] + '</b>' + L.next[3]);
+    blocks[1].innerHTML = layers(L.row[0] + S1, '<span class="ring"><i></i><i></i><i></i><i></i><i></i></span><u style="width:60%"></u>', 1, '<span class="dots">' + dots + '</span>' + L.row[3]);
+    blocks[2].innerHTML = layers(L.media[0] + L.media[1], CROSS, 2, L.media[2] + '<b>' + L.media[3] + '</b>');
+    blocks[3].innerHTML = layers(L.send[0], L.send[1], 3, L.send[1]);
+    [L.next[1] + ': ' + L.next[2], L.row[3], L.media[3], L.send[1]].forEach(function (t, i) { blocks[i].setAttribute('aria-label', t); });
+    document.getElementById('note-title').textContent = L.note[0];
+    document.getElementById('note-text').textContent = L.note[1];
+  }
+  function press(b, on, x, y) {
+    if (x !== undefined) { b.style.setProperty('--x', x + '%'); b.style.setProperty('--y', y + '%'); }
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+    phone.classList.toggle('done', blocks.every(function (o) { return o.getAttribute('aria-pressed') === 'true'; }));
+  }
+  function stop() { timers.forEach(clearTimeout); timers = []; }
+  function build(delay) {
+    blocks.forEach(function (b, i) { timers.push(setTimeout(function () { press(b, true, 12, 30); }, delay + i * 140)); });
+  }
+  // The scroll position decides how finished the app is.
+  function setStage(n) {
+    if (n === stage) return;
+    var before = stage;
+    stage = n; stop();
+    story.dataset.stage = n;
+    story.classList.toggle('color', n >= 2);
+    phone.classList.toggle('wired', n === 1);
+    hint.style.opacity = n === 0 ? 1 : 0;
+    cap.textContent = CAPS[n];
+    blocks.forEach(function (b) { b.disabled = n >= 2; });
+    if (n >= 2) { if (before < 2) build(80); else blocks.forEach(function (b) { press(b, true); }); }
+    else blocks.forEach(function (b, i) { press(b, n === 0 && tapped[i]); });
+  }
+
+  blocks.forEach(function (b, i) {
+    b.addEventListener('click', function (e) {
+      if (stage > 1) return;
+      touched = true;
+      var r = b.getBoundingClientRect(), mouse = e.detail > 0;
+      tapped[i] = b.getAttribute('aria-pressed') !== 'true';
+      press(b, tapped[i], mouse ? (e.clientX - r.left) / r.width * 100 : 50, mouse ? (e.clientY - r.top) / r.height * 100 : 50);
+    });
+  });
+
+  // Picking an example changes the look of this part of the page and rebuilds the app.
+  tiles.forEach(function (t) {
+    t.addEventListener('click', function () {
+      stop();
+      var name = t.dataset.look;
+      tiles.forEach(function (o) { o.setAttribute('aria-pressed', o === t ? 'true' : 'false'); });
+      phone.classList.add('instant');
+      blocks.forEach(function (b) { press(b, false); });
+      story.dataset.look = name;
+      draw(name);
+      void phone.offsetWidth;
+      phone.classList.remove('instant');
+      build(120);
+      document.getElementById('look').value = name;
+      say.textContent = 'Showing the ' + LOOKS[name].say;
+    });
+  });
+
+  draw('coach');
+  cap.textContent = CAPS[0];
+  setTimeout(function () { if (!touched && stage === 0) { tapped[0] = true; press(blocks[0], true, 20, 50); } }, 1400);
+
+  // Stage = the last panel whose top has passed the reading line.
+  var panels = [].slice.call(document.querySelectorAll('.panel')), small = matchMedia('(max-width: 959px)');
+  function locate() {
+    var line = innerHeight * 0.55, n = 0;
+    panels.forEach(function (p, i) { if (i && p.getBoundingClientRect().top <= line) n = i; });
+    setStage(n);
+  }
+  addEventListener('scroll', locate, { passive: true });
+  addEventListener('resize', locate);
+  locate();
+
+  // Why an app: switch between the group chat and the app. Flips once by itself when it comes into view.
+  var why = document.getElementById('why'), evening = document.getElementById('evening'), flipped = false;
+  var choices = [].slice.call(why.querySelectorAll('.switch button'));
+  function compare(on) {
+    why.dataset.on = on;
+    choices.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === on ? 'true' : 'false'); });
+    evening.setAttribute('aria-label', on === '1' ? 'The app: practice moved to 6 PM, field 2. 9 are coming, 3 can’t make it.' : 'A group chat full of questions about when practice starts.');
+  }
+  choices.forEach(function (b) { b.addEventListener('click', function () { flipped = true; compare(b.dataset.set); }); });
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    var seen = new IntersectionObserver(function (e) {
+      if (!e[0].isIntersecting) return;
+      seen.disconnect();
+      setTimeout(function () { if (!flipped) compare('1'); }, 2600);
+    }, { threshold: 0.7 });
+    seen.observe(evening);
+  }
+
+  // My apps: tap a feature or a phone to bring that screen to the front.
+  [].forEach.call(document.querySelectorAll('.world'), function (world) {
+    var phones = [].slice.call(world.querySelectorAll('.fan button')), feats = [].slice.call(world.querySelectorAll('.feats button'));
+    function front(n) {
+      phones.forEach(function (p) { p.dataset.at = (+p.dataset.shot - n + phones.length) % phones.length; });
+      feats.forEach(function (f) { f.setAttribute('aria-pressed', +f.dataset.shot === n ? 'true' : 'false'); });
+    }
+    phones.concat(feats).forEach(function (b) { b.addEventListener('click', function () { front(+b.dataset.shot); }); });
+    feats.forEach(function (f) { f.addEventListener('click', function () { if (small.matches) world.querySelector('.fan').scrollIntoView({ block: 'nearest' }); }); });
+  });
+
+  var form = document.getElementById('form');
+  var fields = ['idea', 'name', 'email'].map(function (id) { return document.getElementById(id); });
+  function check(f) {
+    var ok = f.value.trim() !== '' && f.checkValidity();
+    if (ok) f.removeAttribute('aria-invalid'); else f.setAttribute('aria-invalid', 'true');
+    return ok;
+  }
+  fields.forEach(function (f) { f.addEventListener('input', function () { if (f.hasAttribute('aria-invalid')) check(f); }); });
+  form.noValidate = true; // The page shows its own messages; without JavaScript the browser's stay on.
+  var send = document.getElementById('send'), problem = document.getElementById('problem'), sent = document.getElementById('sent');
+  var MAIL = 'andreas.laing@onedone.us', busy = false;
+  function fail(text) { problem.textContent = text; problem.hidden = false; }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (busy) return;
+    problem.hidden = true;
+    var bad = fields.filter(function (f) { return !check(f); });
+    if (bad.length) { bad[0].focus(); return; }
+    if (form.elements.website.value) return; // Only bots fill this in.
+    var name = fields[1].value.trim(), email = fields[2].value.trim(), data = new FormData(form);
+    data.delete('website');
+    busy = true; send.disabled = true; send.textContent = 'Sending…';
+    var stop = new AbortController(), timer = setTimeout(function () { stop.abort(); }, 20000);
+    fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal })
+      .then(function (res) { return res.json().then(function (j) { if (!res.ok || !j.success) throw new Error('rejected'); }); })
+      .then(function () {
+        sent.textContent = 'Got it, ' + name + '. I’ll write back to ' + email + '.';
+        form.hidden = true; sent.hidden = false; sent.focus();
+      })
+      .catch(function () { fail('Your idea wasn’t sent. Your text is still here, so try again, or email it to ' + MAIL + '.'); })
+      .then(function () { clearTimeout(timer); busy = false; send.disabled = false; send.textContent = 'Send my idea'; });
+  });
+})();
+</script>
+</body>
+</html>

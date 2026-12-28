@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SketchToTap by Andreas Laing: Your idea. Ready to tap.</title>
+<title>Custom iPhone apps for coaches, studios and clubs | SketchToTap</title>
 <meta name="description" content="Got an app in mind but don’t know how to make it? SketchToTap designs it, builds it and keeps it running, for coaches, studios, clubs and anyone with an idea.">
 <meta name="author" content="Andreas Laing">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"SketchToTap","url":"https://sketchtotap.com/","slogan":"Your idea. Ready to tap.","founder":{"@type":"Person","name":"Andreas Laing","jobTitle":"App developer"}}</script>
@@ -17,10 +17,14 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23fff'/%3E%3Cpath d='M16 5h6a5 5 0 0 1 5 5v12a5 5 0 0 1-5 5h-6z' fill='%231d2b9a'/%3E%3Cpath d='M16 5h-6a5 5 0 0 0-5 5v12a5 5 0 0 0 5 5h6' fill='none' stroke='%231d2b9a' stroke-width='2'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700&family=Reenie+Beanie&family=Big+Shoulders+Display:wght@700;900&family=M+PLUS+Rounded+1c:wght@500;800&family=Tilt+Neon&display=swap">
+<link rel="preload" href="assets/schrift-onest.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/schrift-reenie-beanie.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face { font-family: "Onest"; font-weight: 400 700; font-display: swap; src: url(assets/schrift-onest.woff2) format("woff2"); }
+@font-face { font-family: "Reenie Beanie"; font-display: swap; src: url(assets/schrift-reenie-beanie.woff2) format("woff2"); }
+@font-face { font-family: "Big Shoulders Display"; font-weight: 700 900; font-display: swap; src: url(assets/schrift-big-shoulders-display.woff2) format("woff2"); }
+@font-face { font-family: "Nunito"; font-weight: 500 800; font-display: swap; src: url(assets/schrift-nunito.woff2) format("woff2"); }
+@font-face { font-family: "Tilt Neon"; font-display: swap; src: url(assets/schrift-tilt-neon.woff2) format("woff2"); }
 :root {
   color-scheme: light;
   --ink: #1d2b9a;
@@ -99,7 +103,7 @@ h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans)
 .panel.sketched .big { font: 400 clamp(3.6rem, 8vw, 6.4rem)/.82 var(--pen); color: var(--ink); letter-spacing: -0.01em; }
 /* The draft is still a draft: thin type in a dashed frame. */
 .panel.draft .big { font-weight: 400; letter-spacing: -0.03em; border: 2px dashed #8a94aa; border-radius: 6px; padding: .12em .2em .18em; margin-left: -.05em; }
-.story.color[data-look="yoga"] .look-type { font: 800 clamp(2.3rem, 5.2vw, 4.1rem)/1.14 "M PLUS Rounded 1c", var(--sans); letter-spacing: -0.02em; }
+.story.color[data-look="yoga"] .look-type { font: 800 clamp(2.3rem, 5.2vw, 4.1rem)/1.14 "Nunito", var(--sans); letter-spacing: -0.02em; }
 .story.color[data-look="run"] .look-type { font: 400 clamp(2.5rem, 5.7vw, 4.6rem)/1.08 "Tilt Neon", var(--sans); letter-spacing: 0; color: #b0ffca; text-shadow: 0 0 12px #1fdc63, 0 0 42px #0fae48; }
 .story.color[data-look="team"] .look-type { font: 900 clamp(3.3rem, 7.4vw, 5.9rem)/.9 "Big Shoulders Display", Impact, sans-serif; letter-spacing: 0; text-transform: uppercase; }
 
@@ -110,7 +114,7 @@ h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans)
 .tile { height: 58px; border: 0; border-radius: 12px; cursor: pointer; font-size: 1.05rem; line-height: 1; box-shadow: 0 0 0 1px #fff5; }
 .tile[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--ring-gap, #fff), 0 0 0 6px var(--h-text); }
 .t-coach { background: #fff; color: var(--ink); font-family: var(--sans); font-weight: 600; }
-.t-yoga { background: linear-gradient(#5750a6, #a8648f); color: #fff; font-family: "M PLUS Rounded 1c", sans-serif; font-weight: 800; }
+.t-yoga { background: linear-gradient(#5750a6, #a8648f); color: #fff; font-family: "Nunito", sans-serif; font-weight: 800; }
 .t-run { background: #05060c; color: #b0ffca; font-family: "Tilt Neon", sans-serif; }
 .t-team { background: #187040; color: #fff; font-family: "Big Shoulders Display", Impact, sans-serif; font-weight: 900; font-size: 1.45rem; text-transform: uppercase; }
 
@@ -165,7 +169,8 @@ h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans)
 .phone.done { --wall: var(--paper); border-width: 9px; border-color: var(--frame); border-radius: 46px; padding: 15.5px 9.5px 13.5px; background: var(--app); }
 .title { height: 34px; display: grid; align-items: center; padding-left: 6px; }
 .title > * { grid-area: 1 / 1; min-width: 0; transition: opacity .4s; }
-.title .drawn { font: 400 2rem/1 var(--pen); color: var(--ink); }
+.title .drawn { font: 400 2rem/1.15 var(--pen); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.dreaming.long .title { --ds: -.07; --dx: 18px; --dy: 138px; }
 .title .real { font: 700 1.35rem/1.3 var(--app-font); color: var(--app-text); opacity: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .phone.done .drawn { opacity: 0; } .phone.done .real { opacity: 1; }
 .block { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; --x: 50%; --y: 50%; }
@@ -203,7 +208,7 @@ h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans)
 .m3 { background: var(--c3); color: var(--c3t); display: grid; place-items: center; font: 700 1.1rem/1 var(--app-font); }
 
 [data-look="coach"] { --hi: #8fa2ff; --paper: linear-gradient(160deg, #2b3cc4, #141f78 60%, #0d1450); --wall-t: #fff; --icon: #fff; --icon-t: #1d2b9a; --app-font: "Onest", sans-serif; --round: 16px; --frame: #0a1022; --app: #fff; --app-text: #10182b; --c0: #1d2b9a; --c0t: #fff; --c1: #eaeefb; --c1t: #10182b; --on: #1d2b9a; --on-t: #fff; --c2: #28324a; --c3: #10182b; --c3t: #fff; --c-line: none; }
-[data-look="yoga"] { --hi: #ffd0a8; --paper: linear-gradient(#2b2f78, #7a5cae 62%, #dc93ac); --wall-t: #fff; --icon: #fff5f2; --icon-t: #a94874; --app-font: "M PLUS Rounded 1c", sans-serif; --round: 26px; --frame: #fff; --app: #fff5f2; --app-text: #3a3384; --c0: #5750a6; --c0t: #fff; --c1: #fbe0e4; --c1t: #3a3384; --on: #a94874; --on-t: #fff; --c2: #d98fb0; --c3: #3a3384; --c3t: #fff; --c-line: none; }
+[data-look="yoga"] { --hi: #ffd0a8; --paper: linear-gradient(#2b2f78, #7a5cae 62%, #dc93ac); --wall-t: #fff; --icon: #fff5f2; --icon-t: #a94874; --app-font: "Nunito", sans-serif; --round: 26px; --frame: #fff; --app: #fff5f2; --app-text: #3a3384; --c0: #5750a6; --c0t: #fff; --c1: #fbe0e4; --c1t: #3a3384; --on: #a94874; --on-t: #fff; --c2: #d98fb0; --c3: #3a3384; --c3t: #fff; --c-line: none; }
 [data-look="run"] { --hi: #6dffa0; --paper: radial-gradient(80% 50% at 50% 100%, #0d4a2a, #05060c); --wall-t: #d9ffe6; --icon: #6dffa0; --icon-t: #04140a; --app-font: "Tilt Neon", sans-serif; --round: 14px; --frame: #6dffa0; --app: #05060c; --app-text: #b0ffca; --c0: #0a1622; --c0t: #a9d8ff; --c1: #0a1a12; --c1t: #b0ffca; --on: #6dffa0; --on-t: #04140a; --c2: #0a0f1c; --c3: #6dffa0; --c3t: #04140a; --c-line: inset 0 0 0 1.5px currentColor; }
 [data-look="team"] { --hi: #ffdc2e; --paper: repeating-linear-gradient(#146636 0 76px, #187040 76px 152px); --wall-t: #fff; --icon: #ffdc2e; --icon-t: #10291a; --app-font: "Big Shoulders Display", Impact, sans-serif; --round: 6px; --frame: #fff; --app: #0f2a1a; --app-text: #fff; --c0: #ffdc2e; --c0t: #10291a; --c1: #fff; --c1t: #10291a; --on: #146636; --on-t: #fff; --c2: #187040; --c3: #ffdc2e; --c3t: #10291a; --c-line: none; }
 [data-look="team"] .made, [data-look="team"] .title .real { text-transform: uppercase; font-size: 1.2rem; }
@@ -238,11 +243,11 @@ h3 { font-weight: 600; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.
 .dreaming .sketch svg { opacity: calc(1 - var(--d) * 4.5); }
 .dreaming .block { pointer-events: none; }
 @media (prefers-reduced-motion: no-preference) {
-  .cloud.fresh path { stroke-dasharray: 1; animation: line 1.7s .15s cubic-bezier(.5, 0, .3, 1) backwards; }
+  .cloud.fresh path { stroke-dasharray: 1; animation: line .95s cubic-bezier(.5, 0, .3, 1) backwards; }
   .cloud.fresh .puffs { animation: appear .4s backwards; }
-  .fresh ~ .what { animation: appear .6s .9s backwards; }
-  .phone.fresh .title, .phone.fresh .block { animation: appear .6s backwards; }
-  .phone.fresh .title { animation-delay: 1.25s; } .phone.fresh .b0 { animation-delay: 1.7s; } .phone.fresh .b1 { animation-delay: 2s; } .phone.fresh .b2 { animation-delay: 2.3s; } .phone.fresh .b3 { animation-delay: 2.6s; }
+  .fresh ~ .what { animation: appear .35s .35s backwards; }
+  .phone.fresh .title, .phone.fresh .block { animation: appear .35s backwards; }
+  .phone.fresh .title { animation-delay: .45s; } .phone.fresh .b0 { animation-delay: .6s; } .phone.fresh .b1 { animation-delay: .7s; } .phone.fresh .b2 { animation-delay: .8s; } .phone.fresh .b3 { animation-delay: .9s; }
 }
 @keyframes line { from { stroke-dashoffset: 1; } }
 @keyframes appear { from { opacity: 0; } }
@@ -283,6 +288,8 @@ h3 { font-weight: 600; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.
 .total { margin-top: 20px; font: 700 clamp(2.4rem, 5vw, 3.9rem)/1 var(--sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
 .sum .lead { margin-top: 12px; }
 .naming { width: 100%; max-width: 340px; margin-top: 26px; }
+.sketched .naming input { border-color: var(--ink); border-radius: 15px 9px 18px 8px / 9px 16px 8px 15px; padding: 9px 14px 7px; color: var(--ink); font: 400 2rem/1.1 var(--pen); }
+.sketched .naming input::placeholder { color: #6a75b8; opacity: 1; }
 .versions { list-style: none; padding: 0; margin-top: 26px; display: grid; gap: 4px; justify-items: start; }
 .versions button { display: flex; gap: 14px; margin-left: -14px; padding: 10px 14px; border: 0; border-radius: 12px; background: none; color: inherit; text-align: left; font-weight: 500; line-height: 1.35; cursor: pointer; }
 .versions b { font-weight: 700; min-width: 1.9em; }
@@ -292,6 +299,28 @@ h3 { font-weight: 600; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.
   .say { position: static; max-width: 100%; padding: 8px 13px; font-size: .9375rem; }
   .say:nth-child(even) { margin-left: 12px; }
   .chores { font-size: 1.95rem; line-height: .95; gap: 16px; }
+}
+@media (max-width: 599px) {
+  /* The part of the app a chapter talks about grows, the others shrink to bars. The phone keeps its size. */
+  .title .real { font-size: 1.9rem; }
+  .block { transition: opacity .5s, height .5s cubic-bezier(.3, .7, .3, 1); }
+  .phone[data-focus="0"] .block, .phone[data-focus="1"] .block { height: 38px; }
+  .phone[data-focus="0"] .b0, .phone[data-focus="1"] .b1 { height: 298px; }
+  .phone[data-focus="0"] .block:not(.b0), .phone[data-focus="1"] .block:not(.b1) { opacity: .55; }
+  .phone[data-focus="2"] .block { height: 56px; }
+  .phone[data-focus="2"] .b2 { height: 244px; }
+  .phone[data-focus="0"] .block:not(.b0) .made, .phone[data-focus="1"] .block:not(.b1) .made, .phone[data-focus="2"] .block:not(.b2) .made { font-size: 0; }
+  .phone[data-focus="0"] .block:not(.b0) .made > *, .phone[data-focus="1"] .block:not(.b1) .made > *, .phone[data-focus="2"] .block:not(.b2) .made > * { opacity: 0; }
+  .phone[data-focus="0"] .m0 { padding: 34px 22px; font-size: 1.85rem; line-height: 1.25; }
+  .phone[data-focus="0"] .m0 b { margin: 14px 0 18px; font-size: 2.35rem; line-height: 1.12; text-wrap: balance; }
+  .phone[data-focus="1"] .m1 { padding: 44px 20px; font-size: 2.1rem; line-height: 1.2; }
+  .phone[data-focus="1"] .dots { gap: 5px; margin-bottom: 26px; }
+  .phone[data-focus="1"] .dots i { width: 44px; height: 44px; font-size: 1.15rem; }
+  .phone[data-focus="2"] .m2 b { font-size: 1.8rem; line-height: 1.15; }
+  [data-look="team"] .title .real { font-size: 2.3rem; }
+  [data-look="team"] .phone[data-focus="0"] .m0 { padding: 28px 20px; font-size: 2rem; line-height: 1.15; }
+  [data-look="team"] .phone[data-focus="0"] .m0 b { margin: 10px 0 14px; font-size: 3.1rem; line-height: 1; }
+  [data-look="team"] .phone[data-focus="1"] .m1 { font-size: 2.5rem; }
 }
 
 /* The last page of the story is empty again. */
@@ -436,6 +465,7 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     <section class="panel sketched" data-step="1" id="how">
       <h2 class="big">It starts with a sketch.</h2>
       <p class="lead">Tell me what you wish your app could do. One sentence is enough. I ask the questions and draw along.</p>
+      <div class="naming"><label for="own">What would you call it?</label><input id="own" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a name"></div>
     </section>
 
     <section class="panel draft" data-step="2">
@@ -445,7 +475,7 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
 
     <section class="panel" data-step="3">
       <h2 class="big look-type">Then I build it.</h2>
-      <p class="lead">You get the real app, in a look that fits you. You always talk to me, the person who builds it, and you know the full price before I start.</p>
+      <p class="lead">You get the real app, in a look that fits you. You always talk to me, the person who builds it. You know the full price before I start, and a small app takes about six to eight weeks.</p>
       <div class="pick" role="group" aria-labelledby="pick-label">
         <p id="pick-label">Which one is closest to you? The story goes on with your pick.</p>
         <div class="tiles">
@@ -460,12 +490,12 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     <section class="panel" data-step="4" id="why">
       <div class="asks" id="asks" aria-hidden="true"></div>
       <h2 class="big look-type">You say it once.</h2>
-      <p class="lead" data-copy="once">You put the plan in once, and it lands on every client’s phone. The answer is there before anyone asks.</p>
+      <p class="lead" data-copy="once">You put your plan into the app once. What’s on today, how many sets, how it’s done: it’s all there before anyone asks.</p>
     </section>
 
     <section class="panel" data-step="5">
-      <h2 class="big look-type">It keeps count for you.</h2>
-      <p class="lead" data-copy="count">Who trained, who skipped, who needs a nudge? You open the app and see it.</p>
+      <h2 class="big look-type">They stay on track.</h2>
+      <p class="lead" data-copy="count">Your clients tick off what they did and watch their week fill up. The plan keeps them going between sessions, so you don’t have to.</p>
       <ul class="chores" id="chores" aria-label="What you no longer do by hand"></ul>
     </section>
 
@@ -482,7 +512,7 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     <section class="panel" data-step="7">
       <h2 class="big look-type">It has your name on it.</h2>
       <p class="lead" data-copy="name">Your icon sits on your clients’ phones, next to the apps they open every day. No ads and no other trainers beside you.</p>
-      <div class="naming"><label for="own">What would you call it?</label><input id="own" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a name"></div>
+      <div class="naming"><label for="own-again" id="own-label">What would you call it?</label><input id="own-again" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a name"></div>
     </section>
 
     <section class="panel" data-step="8">
@@ -518,9 +548,9 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
           <p class="state">For iPhone. Free to start, no ads, no account.</p>
         </div>
         <div class="fan">
-          <button type="button" data-shot="0" data-at="0"><img src="assets/onedone-higher.webp" width="720" height="1539" alt="ONEdone: the climb so far, 2,850 meters, higher than the Burj Khalifa"></button>
-          <button type="button" data-shot="1" data-at="1"><img src="assets/onedone-buddy.webp" width="720" height="1565" alt="ONEdone: Buddy has heard four tasks and offers to add them"></button>
-          <button type="button" data-shot="2" data-at="2"><img src="assets/onedone-aurora.webp" width="720" height="1539" alt="ONEdone: one task on the start page, with Buddy landing by parachute"></button>
+          <button type="button" data-shot="0" data-at="0"><img loading="lazy" decoding="async" src="assets/onedone-higher.webp" width="720" height="1539" alt="ONEdone: the climb so far, 2,850 meters, higher than the Burj Khalifa"></button>
+          <button type="button" data-shot="1" data-at="1"><img loading="lazy" decoding="async" src="assets/onedone-buddy.webp" width="720" height="1565" alt="ONEdone: Buddy has heard four tasks and offers to add them"></button>
+          <button type="button" data-shot="2" data-at="2"><img loading="lazy" decoding="async" src="assets/onedone-aurora.webp" width="720" height="1539" alt="ONEdone: one task on the start page, with Buddy landing by parachute"></button>
         </div>
       </div>
       <svg class="ridge" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="g0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1f2a"/><stop offset=".55" stop-color="#11303d"/></linearGradient><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#17394a"/><stop offset=".55" stop-color="#24566a"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a697d"/><stop offset=".55" stop-color="#5b8c9f"/></linearGradient><linearGradient id="g3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ea9ba"/><stop offset=".55" stop-color="#a3c6d3"/></linearGradient><linearGradient id="g4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9d8e3"/><stop offset=".55" stop-color="#d2e8ef"/></linearGradient><linearGradient id="g5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dceef4"/><stop offset=".55" stop-color="#e6f4f8"/></linearGradient></defs><path fill="url(#g0)" d="M0 170L120 96l84 48L336 40l110 84 92-46 128 78 126-108 142 96 104-62 134 90 116-58 152 76V520H0z"/><path fill="url(#g1)" d="M0 238l150-66 128 52 176-84 142 74 186-58 166 70 150-66 178 74 164-52v338H0z"/><path fill="url(#g2)" d="M0 292c120-54 210-52 330-10s230 12 340-22 230-26 350 14 260 34 420-14v260H0z"/><path fill="url(#g3)" d="M0 352c160-46 280-32 420-4s260 8 400-18 300-16 620 20v170H0z"/><path fill="url(#g4)" d="M0 408c200-34 380-22 560-4s400-26 880 2v114H0z"/><path fill="url(#g5)" d="M0 458c260-26 480-14 720-4s460-16 720 0v66H0z"/></svg>
@@ -540,9 +570,9 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
           <p class="state">Developed for Laing Innotech. The all-new version 3.0 is coming to the App Store soon.</p>
         </div>
         <div class="fan">
-          <button type="button" data-shot="0" data-at="0"><img src="assets/laing-desk.webp" width="720" height="1565" alt="Laing Innotech app: the desk at 112.5 centimeters, with buttons for up and down"></button>
-          <button type="button" data-shot="1" data-at="1"><img src="assets/laing-activity.webp" width="720" height="1539" alt="Laing Innotech app: standing time today and the daily goal"></button>
-          <button type="button" data-shot="2" data-at="2"><img src="assets/laing-helper.webp" width="720" height="1539" alt="Laing Innotech app: the desk helper answers questions"></button>
+          <button type="button" data-shot="0" data-at="0"><img loading="lazy" decoding="async" src="assets/laing-desk.webp" width="720" height="1565" alt="Laing Innotech app: the desk at 112.5 centimeters, with buttons for up and down"></button>
+          <button type="button" data-shot="1" data-at="1"><img loading="lazy" decoding="async" src="assets/laing-activity.webp" width="720" height="1539" alt="Laing Innotech app: standing time today and the daily goal"></button>
+          <button type="button" data-shot="2" data-at="2"><img loading="lazy" decoding="async" src="assets/laing-helper.webp" width="720" height="1539" alt="Laing Innotech app: the desk helper answers questions"></button>
         </div>
       </div>
     </div>
@@ -564,13 +594,15 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     <div class="wrap faq">
       <h2>Good to know before you start</h2>
       <div>
-        <details open><summary>What does it cost?</summary><p class="soft">You get a fixed price before I start, in writing. The draft comes first and costs only a small part, so you see your app before you decide on the rest. If I build the app, the price of the draft comes off. After the launch there are two running costs: a monthly fee if I look after your app, and Apple’s $99 a year for your developer account.</p></details>
-        <details><summary>Do I even need my own app?</summary><p class="soft">Not always. If a ready-made app does the job, I’ll tell you, because it costs you less. Your own app makes sense when you want one thing to work exactly your way, under your name.</p></details>
+        <details open><summary>What does it cost?</summary><p class="soft">You get a fixed price before I start, in writing. The draft comes first and costs only a small part, so you see your app before you decide on the rest. If I build the app, the price of the draft comes off, and you pay the rest in three equal parts along the way. After the launch there are two running costs: a monthly fee if I look after your app, and Apple’s $99 a year for your developer account.</p></details>
+        <details><summary>What can my app do?</summary><p class="soft">One job, done well: plans, schedules, how-to videos, timers, checklists, reminders, maps and your people’s own progress. The apps I build work without logins. If you need shared lists, bookings with free spots or a group chat, a ready-made app is the better choice, and I’ll tell you so.</p></details>
+        <details><summary>Do I even need my own app?</summary><p class="soft">Not always. If something ready-made does the job, it costs you less. Your own app makes sense when you want one thing to work exactly your way, under your name.</p></details>
         <details><summary>I’m not technical. Is that a problem?</summary><p class="soft">No. Tell me in your own words what should happen in your app. I take care of the technical part.</p></details>
-        <details><summary>Who does the app belong to?</summary><p class="soft">You. Once it’s paid, the design and the code I made for your app are yours, and that’s in the agreement. The app is published under your name, in your own Apple developer account. I help you set it up.</p></details>
+        <details><summary>Who does the app belong to?</summary><p class="soft">You. Once it’s paid, the design and the code I made for your app are yours, and that’s in the agreement. The app is published in your own Apple developer account, and I help you set that up.</p></details>
+        <details><summary>What if something breaks?</summary><p class="soft">Bugs that show up in the first 30 days are fixed for free. After that, they’re part of the monthly care.</p></details>
         <details><summary>What if I want to stop later?</summary><p class="soft">You can cancel the monthly care any month. The app stays yours, and another developer can take over the code.</p></details>
         <details><summary>iPhone or Android?</summary><p class="soft">I build for iPhone. If you also need Android, tell me, and you get a separate price for it.</p></details>
-        <details><summary>How long does it take?</summary><p class="soft">A small app takes about six to eight weeks after you’ve said yes to the draft. I build one app at a time, so yours doesn’t compete with five others.</p></details>
+        <details><summary>How long does it take?</summary><p class="soft">About two weeks for the draft. A small app then takes about six to eight weeks after you’ve said yes. I build one app at a time, so yours doesn’t compete with five others.</p></details>
       </div>
     </div>
   </section>
@@ -630,59 +662,59 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
   // Four example apps. Each one has four wishes that become four parts, and its own words for the story.
   var LOOKS = {
     coach: { say: 'trainer app', drawn: 'my own app', real: 'Today',
-      next: ['what’s on today?', 'Today’s workout', 'Upper body, 40 min', '6 exercises'], moved: 'Upper body, 40 min',
-      row: ['who trained?', ['MJ', 'AL', 'TK', 'RS', 'BW'], 4, '4 of 5 trained today'],
+      next: ['what’s on today?', 'Today’s workout', 'Upper body, 40 min', '6 exercises'],
+      row: ['how’s my week?', ['M', 'T', 'W', 'T', 'F'], 3, '3 of 5 workouts done'],
       media: ['show them how', sk(tri), art('<g fill="#6f83d9"><rect x="66" y="58" width="148" height="16" rx="4"/><rect x="44" y="34" width="22" height="64" rx="7"/><rect x="26" y="46" width="14" height="40" rx="6"/><rect x="214" y="34" width="22" height="64" rx="7"/><rect x="240" y="46" width="14" height="40" rx="6"/></g>' + play('#1d2b9a')), 'Dumbbell row, 2 min'],
-      send: ['message everyone!', 'Message my clients'],
-      told: ['Your workout is ready', 'Upper body, 40 min'],
+      send: ['ask my coach!', 'Message my coach'],
+      told: ['Time to train', 'Upper body, 40 min'],
       asks: ['what do I train today?', 'can you resend the plan?', 'how many sets again?', 'sorry, just saw this'],
-      once: 'You put the plan in once, and it lands on every client’s phone. The answer is there before anyone asks.',
-      count: 'Who trained, who skipped, who needs a nudge? You open the app and see it.',
-      chores: ['resending the plan', 'asking “did you train?”', 'the spreadsheet'],
+      once: 'You put your plan into the app once. What’s on today, how many sets, how it’s done: it’s all there before anyone asks.',
+      count: 'Your clients tick off what they did and watch their week fill up. The plan keeps them going between sessions, so you don’t have to.',
+      chores: ['resending the plan', '“how many sets again?”', 'the photo of the whiteboard'],
       name: 'Your icon sits on your clients’ phones, next to the apps they open every day. No ads and no other trainers beside you.',
-      updates: ['A rest timer between sets', 'A chart for every lift', 'Training plans people can buy'], cards: [['timer', 'Rest timer'], ['chart', 'Bench press, 8 weeks'], ['buy', '6-week plan']] },
+      updates: ['A rest timer between sets', 'A chart for every lift', 'A second plan people can buy'], cards: [['timer', 'Rest timer', '0:45'], ['chart', 'Bench press'], ['buy', '6-week plan']] },
     yoga: { say: 'yoga studio app', drawn: 'my studio app', real: 'Studio',
-      next: ['when is class?', 'Next class', 'Evening flow, 7 PM', 'Room 1, mats are there'], moved: 'Evening flow, 7:30',
-      row: ['who’s in?', ['MJ', 'AL', 'TK', '', ''], 3, '2 spots left'],
+      next: ['when is class?', 'Next class', 'Evening flow, 7 PM', 'Room 1, mats are there'],
+      row: ['my streak', ['M', 'T', 'W', 'T', 'F'], 4, '4 days in a row'],
       media: ['breathing video', sk(tri), art('<circle cx="140" cy="66" r="50" fill="#ffd0a8"/><path d="M0 112c50-40 90-34 140-8s100 14 140-14v56H0z" fill="#a4507f"/>' + play('#a94874')), 'Breathing, 5 min'],
-      send: ['book it!', 'Save my spot'],
-      told: ['Tonight starts at 7:30 PM', 'Evening flow, room 1'],
-      asks: ['is class on tonight?', 'any spots left?', 'do I need a mat?', 'sorry, just saw this'],
-      once: 'Class starts half an hour later tonight. You change it once, and everyone who booked gets it on their phone.',
-      count: 'Who booked, who canceled, how many spots are left? You see it before you unlock the studio.',
-      chores: ['names on paper', 'the “who’s coming?” text', 'counting mats'],
+      send: ['ask the studio!', 'Message the studio'],
+      told: ['Class in one hour', 'Evening flow, room 1'],
+      asks: ['when is class tonight?', 'which room?', 'do I need a mat?', 'sorry, just saw this'],
+      once: 'Class times, rooms and what to bring go into the app once. Your students look it up, and their phone reminds them an hour before.',
+      count: 'Your students see the days they practiced, in class and at home. A streak is a good reason to roll out the mat again.',
+      chores: ['“when is class?”', 'resending the breathing video', 'the printed timetable'],
       name: 'Your icon sits on your students’ phones, next to the apps they open every day. No ads and no other studios beside you.',
-      updates: ['A waitlist for full classes', 'A reminder before class', 'Class passes in the app'], cards: [['list', 'Waitlist, 3 people'], ['bell', '1 hour before class'], ['buy', '10-class pass']] },
+      updates: ['A reminder before class', 'A breathing timer', 'Home practice people can buy'], cards: [['bell', '1 hour before class'], ['timer', 'Breathing timer', '4:00'], ['buy', '7 days at home']] },
     run: { say: 'run club app', drawn: 'my run club', real: 'Run club',
-      next: ['where do we meet?', 'Tonight', 'Night run, 9 PM', '5 miles, easy pace'], moved: 'Night run, 9:30',
-      row: ['who’s running?', ['MJ', 'AL', 'TK', 'RS', '+9'], 5, '13 runners are in'],
+      next: ['where do we meet?', 'Tonight', 'Night run, 9 PM', '5 miles, easy pace'],
+      row: ['my week', ['M', 'T', 'W', 'T', 'F'], 3, '3 runs, 12 miles'],
       media: ['the route', sk('<path d="M34 118c30-10 26-46 58-50s40 34 72 26 24-46 60-52"/><path d="M218 34l8 8M226 34l-8 8"/>'), art('<g stroke="#1d3350" stroke-width="2"><path d="M0 40h280M0 84h280M56 0v146M128 0v146M206 0v146"/></g><path d="M30 104c30-8 26-48 58-52s40 34 72 26 24-44 74-46" fill="none" stroke="#6dffa0" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="104" r="7" fill="#a9d8ff"/><circle cx="234" cy="32" r="7" fill="#6dffa0"/>'), 'Tonight’s route'],
-      send: ['count me in!', 'I’m in'],
-      told: ['Tonight we start at 9:30', 'Same place, easy pace'],
-      asks: ['where do we meet?', 'how far tonight?', 'is it on if it rains?', 'sorry, just saw this'],
-      once: 'The start moves to 9:30. You change it once, and everyone with the app gets it on their phone, with the place and the route.',
-      count: 'Who’s in, who’s out, who’s new? You see it before you tie your shoes.',
-      chores: ['posting the route again', 'counting thumbs up', 'waiting for the last maybe'],
+      send: ['take me there!', 'Show me the way'],
+      told: ['Run in one hour', '9 PM at the bridge'],
+      asks: ['where do we meet?', 'how far tonight?', 'what pace?', 'sorry, just saw this'],
+      once: 'Meeting point, distance and pace go into the app once. Your runners look it up, and their phone reminds them an hour before.',
+      count: 'Your runners tick off their runs and watch the week fill up, closer to race day with every one.',
+      chores: ['posting the route again', '“what pace today?”', 'the pinned message'],
       name: 'Your icon sits on your runners’ phones, next to the apps they open every day. No ads and no other clubs beside you.',
-      updates: ['See who runs your pace', 'Every route, saved', 'Sign-up for your yearly race'], cards: [['list', '3 run your pace'], ['chart', 'Your last 8 runs'], ['buy', 'Club race, June']] },
+      updates: ['Your pace, month by month', 'Every route, saved', 'A countdown to race day'], cards: [['chart', 'Your pace'], ['list', '18 routes'], ['timer', 'Days to race day', '12']] },
     team: { say: 'team app', drawn: 'my team app', real: 'Team',
-      next: ['when is practice?', 'Next practice', 'Tuesday, 5:30 PM', 'Field 2, bring water'], moved: 'Tuesday, 6 PM',
-      row: ['who’s coming??', ['MJ', 'AL', 'TK', 'RS', '+5'], 5, '9 of 12 are coming'],
+      next: ['when is practice?', 'Next practice', 'Tuesday, 5:30 PM', 'Field 2, bring water'],
+      row: ['my drills', ['M', 'T', 'W', 'T', 'F'], 3, '3 drills done at home'],
       media: ['drill video', sk(tri + '<path d="M20 124c14-8 24-10 36-4M224 40c12 2 22 8 30 18M246 58l9 1 0-9"/>'), art('<g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"><path d="M140 0v146"/><circle cx="140" cy="66" r="38"/><path d="M0 28h38v80H0M280 28h-38v80h38"/></g><g fill="none" stroke="#ffdc2e" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"><path d="M68 94L112 24M168 24l44 70"/></g><g fill="#ffdc2e"><circle cx="64" cy="100" r="7"/><circle cx="140" cy="15" r="7"/><circle cx="216" cy="100" r="7"/></g>' + play('#146636')), 'Triangle passing, 4 min'],
-      send: ['message everyone!', 'Message the team'],
-      told: ['Practice moves to 6 PM', 'Field 2. Can you make it?'],
-      asks: ['wait, is it still on?', 'I thought 5:30??', 'which field?', 'sorry, just saw this'],
-      once: 'Practice moves to 6 PM. You change it once, and everyone with the app gets it on their phone.',
-      count: 'Who’s coming, who’s out, who hasn’t answered? You see it before you leave for the field.',
-      chores: ['counting replies', 'texting the quiet ones', 'the list on paper'],
+      send: ['ask the coach!', 'Message the coach'],
+      told: ['Practice in one hour', 'Field 2, bring water'],
+      asks: ['when is practice?', 'which field?', 'what do we bring?', 'sorry, just saw this'],
+      once: 'Practice times, fields and what to bring go into the app once. Families look it up, and their phone reminds them an hour before.',
+      count: 'Players tick off the drills they did at home and see how far they’ve come. You don’t have to remind anyone.',
+      chores: ['“which field?”', 'resending the drill video', 'the printed schedule'],
       name: 'Your icon sits on the phones of players and parents, next to the apps they open every day. Your colors, your name, no ads.',
-      updates: ['A carpool list for away games', 'A reminder the night before', 'Season fees, paid in the app'], cards: [['list', 'Carpool, 2 seats left'], ['bell', 'Tonight at 8 PM'], ['buy', 'Season fee']] }
+      updates: ['A reminder the night before', 'A packing list for away games', 'A chart of drills done at home'], cards: [['bell', 'Tonight at 8 PM'], ['list', 'Packing list'], ['chart', 'Drills at home']] }
   };
 
   var $ = function (id) { return document.getElementById(id); }, all = function (q, el) { return [].slice.call((el || document).querySelectorAll(q)); };
   var story = $('story'), phone = $('phone'), body = phone.parentNode, blocks = all('.block', phone), tiles = all('.tile');
   var cap = $('cap'), say = $('say'), hint = document.querySelector('.hint'), asks = $('asks'), chores = $('chores'), versions = $('versions');
-  var CAPS = ['A thought', 'A sketch', 'Your draft', 'Your app', 'Nobody has to ask', 'Everyone counted', 'A quiet evening', 'On their home screen', 'Your app, a little better'];
+  var CAPS = ['A thought', 'A sketch', 'Your draft', 'Your app', 'Nobody has to ask', 'Their own progress', 'A quiet evening', 'On their home screen', 'Your app, a little better'];
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 959px)');
   var timers = [], touched = false, stage = 0, dream = 1, tapped = [false, false, false, false], look = 'coach', own = '';
   var later = function (f, ms) { timers.push(setTimeout(f, ms)); };
@@ -693,7 +725,6 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
   function draw(name) {
     var L = LOOKS[name];
     look = name;
-    phone.querySelector('.drawn').textContent = L.drawn;
     var dots = L.row[1].map(function (t, i) { return '<i style="--n:' + i + '"' + (i < L.row[2] ? '' : ' class="off"') + '>' + t + '</i>'; }).join('');
     blocks[0].innerHTML = layers(L.next[0] + S0, L.next[1] + '<u style="width:78%"></u><u style="width:52%"></u>', 0, L.next[1] + '<b>' + L.next[2] + '</b>' + L.next[3]);
     blocks[1].innerHTML = layers(L.row[0] + S1, '<span class="ring"><i></i><i></i><i></i><i></i><i></i></span><u style="width:60%"></u>', 1, '<span class="dots">' + dots + '</span>' + L.row[3]);
@@ -709,22 +740,25 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
   }
   // The name people type shows up in the app, on the home screen and in the form.
   function title() {
+    phone.querySelector('.drawn').textContent = own || LOOKS[look].drawn;
     phone.querySelector('.real').textContent = own || LOOKS[look].real;
+    phone.classList.toggle('long', own.length > 11);
     $('icon-name').textContent = own || 'Your app';
     $('icon').textContent = (own || 'Your app').charAt(0);
+    $('own-label').textContent = own ? 'Want to change it?' : 'What would you call it?';
   }
   // Small pictures for the part that each update adds to the app.
   var NEW = {
-    timer: '<circle cx="140" cy="58" r="42" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="9"/><path d="M140 16a42 42 0 1 1-40 55" fill="none" stroke="var(--hi)" stroke-width="9" stroke-linecap="round"/><text x="140" y="67" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">0:45</text>',
-    chart: '<g fill="#fff" fill-opacity=".38"><rect x="40" y="74" width="18" height="26" rx="4"/><rect x="66" y="68" width="18" height="32" rx="4"/><rect x="92" y="71" width="18" height="29" rx="4"/><rect x="118" y="58" width="18" height="42" rx="4"/><rect x="144" y="52" width="18" height="48" rx="4"/><rect x="170" y="44" width="18" height="56" rx="4"/><rect x="196" y="36" width="18" height="64" rx="4"/></g><rect x="222" y="20" width="18" height="80" rx="4" fill="var(--hi)"/>',
-    list: '<g fill="#fff" fill-opacity=".38"><rect x="76" y="20" width="126" height="12" rx="6"/><rect x="76" y="50" width="98" height="12" rx="6"/><rect x="76" y="80" width="112" height="12" rx="6"/></g><g fill="var(--hi)"><circle cx="48" cy="26" r="12"/><circle cx="48" cy="56" r="12"/><circle cx="48" cy="86" r="12"/></g>',
+    timer: '<circle cx="140" cy="58" r="42" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="9"/><path d="M140 16a42 42 0 1 1-40 55" fill="none" stroke="var(--hi)" stroke-width="9" stroke-linecap="round"/><text x="140" y="67" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">{T}</text>',
+    chart: '<g fill="#fff" fill-opacity=".38"><rect x="62" y="74" width="15" height="26" rx="4"/><rect x="82" y="68" width="15" height="32" rx="4"/><rect x="102" y="71" width="15" height="29" rx="4"/><rect x="122" y="58" width="15" height="42" rx="4"/><rect x="142" y="52" width="15" height="48" rx="4"/><rect x="162" y="44" width="15" height="56" rx="4"/><rect x="182" y="36" width="15" height="64" rx="4"/></g><rect x="202" y="20" width="15" height="80" rx="4" fill="var(--hi)"/>',
+    list: '<g fill="#fff" fill-opacity=".38"><rect x="98" y="20" width="118" height="12" rx="6"/><rect x="98" y="50" width="92" height="12" rx="6"/><rect x="98" y="80" width="106" height="12" rx="6"/></g><g fill="var(--hi)"><circle cx="74" cy="26" r="12"/><circle cx="74" cy="56" r="12"/><circle cx="74" cy="86" r="12"/></g>',
     bell: '<path d="M112 80c8-8 8-18 8-32a20 20 0 0 1 40 0c0 14 0 24 8 32z" fill="#fff"/><path d="M131 87a9 9 0 0 0 18 0z" fill="#fff"/><circle cx="162" cy="30" r="11" fill="var(--hi)"/>',
-    buy: '<rect x="44" y="20" width="192" height="76" rx="14" fill="#fff" fill-opacity=".18"/><rect x="62" y="38" width="78" height="11" rx="5.500" fill="#fff"/><rect x="62" y="60" width="54" height="11" rx="5.500" fill="#fff" fill-opacity=".5"/><rect x="158" y="41" width="62" height="34" rx="17" fill="var(--hi)"/><path d="M178 58l8 8 14-16" fill="none" stroke="var(--c2)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>'
+    buy: '<rect x="62" y="22" width="156" height="72" rx="14" fill="#fff" fill-opacity=".18"/><rect x="77" y="40" width="58" height="11" rx="5.500" fill="#fff"/><rect x="77" y="61" width="40" height="11" rx="5.500" fill="#fff" fill-opacity=".5"/><rect x="148" y="42" width="56" height="32" rx="16" fill="var(--hi)"/><path d="M166 58l7 7 13-15" fill="none" stroke="var(--c2)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>'
   };
   // Swaps the video part for the new part, or puts the video back.
   function part(i) {
     var L = LOOKS[look], m = blocks[2].querySelector('.m2');
-    m.innerHTML = i < 0 ? L.media[2] + '<b>' + L.media[3] + '</b>' : art(NEW[L.cards[i][0]]) + '<b>' + L.cards[i][1] + '</b>';
+    m.innerHTML = i < 0 ? L.media[2] + '<b>' + L.media[3] + '</b>' : art(NEW[L.cards[i][0]].replace('{T}', L.cards[i][2] || '')) + '<b>' + L.cards[i][1] + '</b>';
     if (!calm && i >= 0) m.animate([{ transform: 'scale(.9)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.3,.4,1)' });
   }
   function note(t) { $('note-title').textContent = t[0]; $('note-text').textContent = t[1]; }
@@ -744,11 +778,10 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
 
   // What the phone shows in each chapter.
   function scene() {
-    var L = LOOKS[look], n = stage, card = blocks[0].querySelector('.m0 b');
+    var L = LOOKS[look], n = stage;
     phone.dataset.view = n === 6 ? 'lock' : n === 7 ? 'home' : 'app';
     phone.dataset.focus = n === 4 ? '0' : n === 5 ? '1' : n === 8 ? '2' : '';
     if (n !== 8) part(-1);
-    card.textContent = n >= 4 ? L.moved : L.next[2];
     if (n === 4) note(L.told);
     if (n === 8) { update(0); if (!calm) { later(function () { update(1); }, 2600); later(function () { update(2); }, 5200); } }
   }
@@ -834,7 +867,7 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
   cap.textContent = CAPS[0];
   hint.style.opacity = 0;
   blocks.forEach(function (b) { b.disabled = true; });
-  setTimeout(function () { [cloud, phone].forEach(function (e) { e.classList.remove('fresh'); }); }, 3600);
+  setTimeout(function () { [cloud, phone].forEach(function (e) { e.classList.remove('fresh'); }); }, 1700);
 
   // Stage = the last panel whose top has passed the reading line.
   var panels = all('.panel'), waiting = false;
@@ -874,8 +907,15 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
   }
   msgs.addEventListener('input', add); add();
 
-  var mine = $('own'), named = $('app-name'), typed = false;
-  mine.addEventListener('input', function () { own = mine.value.trim(); title(); if (!typed) named.value = own; });
+  var names = [$('own'), $('own-again')], named = $('app-name'), typed = false;
+  names.forEach(function (f) {
+    f.addEventListener('input', function () {
+      own = f.value.trim();
+      names.forEach(function (o) { if (o !== f) o.value = f.value; });
+      title();
+      if (!typed) named.value = own;
+    });
+  });
   named.addEventListener('input', function () { typed = named.value !== ''; });
 
   // The empty phone next to the form writes along.
@@ -884,7 +924,7 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     var t = idea.value.trim(), n = named.value.trim();
     blank.textContent = (n ? n + ':\n' : '') + (t ? (t.length > 150 ? t.slice(0, 150) + '…' : t) : 'what if I had…');
   }
-  [idea, named, mine].forEach(function (f) { f.addEventListener('input', write); });
+  [idea, named].concat(names).forEach(function (f) { f.addEventListener('input', write); });
 
   // My apps: tap a feature or a phone to bring that screen to the front.
   [].forEach.call(document.querySelectorAll('.world'), function (world) {
@@ -929,7 +969,7 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal })
       .then(function (res) { return res.json().then(function (j) { if (!res.ok || !j.success) throw new Error('rejected'); }); })
       .then(function () {
-        sent.textContent = 'Got it, ' + name + '. I’ll write back to ' + email + '.';
+        sent.textContent = 'Got it, ' + name + '. I’ll read your idea and write back to ' + email + ' within 2 days, with a few questions.';
         form.hidden = true; sent.hidden = false; sent.focus();
       })
       .catch(function () { fail('Your idea wasn’t sent. Your text is still here, so try again, or email it to ' + MAIL + '.'); })

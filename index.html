@@ -42,12 +42,12 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .wrap { max-width: 1160px; margin-inline: auto; padding-inline: var(--edge); }
 
 /* ---------- The story: idea, draft, real app, better app ----------
-   data-stage 0 paper, 1 draft, 2 built, 3 kept running. From stage 2 on the
-   chosen example app (data-look) sets colors and type. */
-.story { position: relative; isolation: isolate; color: var(--h-text); --focus: var(--h-text); transition: color .7s;
+   data-stage 0 dream, 1 sketch, 2 draft, 3 built, 4-7 life with the app,
+   8 updates. From stage 3 on the chosen example (data-look) sets colors and type. */
+.story { position: relative; isolation: isolate; overflow-x: clip; color: var(--h-text); --focus: var(--h-text); transition: color .7s;
   --h-text: #10182b; --h-lead: #4a5468; --h-btn: #1d2b9a; --h-btn-text: #fff; }
 .story.color { --h-btn: #fff; --h-btn-text: #1d2b9a; }
-.story[data-stage="1"] { --h-text: #323c52; --h-lead: #4a5468; }
+.story[data-stage="2"] { --h-text: #323c52; --h-lead: #4a5468; }
 .story.color[data-look="coach"] { --h-text: #fff; --h-lead: #e2e7ff; --ring-gap: #1d2b9a; }
 .story.color[data-look="yoga"]  { --h-text: #fff; --h-lead: #fff; --ring-gap: #4a4596; }
 .story.color[data-look="run"]   { --h-text: #e9fff1; --h-lead: #c5d0d6; --ring-gap: #05060c; }
@@ -58,13 +58,15 @@ button, input, textarea, select { font: inherit; color: inherit; }
 .scene { position: absolute; inset: 0; opacity: 0; transition: opacity .9s ease; }
 .s-draft { background: #e9edf3; }
 .s-coach { background: #1d2b9a; }
-.s-yoga { background: linear-gradient(#252a6e 0%, #5750a6 68%, #c07fae 92%, #e9a9b4 100%); }
+.s-yoga { background: linear-gradient(#252a6e 0%, #5750a6 64%, #8d5299 88%, #a85c8c 100%); }
 .s-yoga::before { content: ""; position: absolute; inset: 0 0 50% 0; opacity: .6;
   background-image: radial-gradient(#fff 1.2px, transparent 1.8px), radial-gradient(#fff 1px, transparent 1.6px);
   background-size: 190px 130px, 130px 170px; background-position: 20px 30px, 80px 60px; }
 .s-run { background: #05060c; }
+.s-evening { background: linear-gradient(#03061899, #0a0f2a4d); transition-duration: 1.2s; }
+.story[data-stage="6"] .s-evening { opacity: 1; }
 .s-team { background: repeating-linear-gradient(90deg, #146636 0 110px, #187040 110px 220px); }
-.story[data-stage="1"] .s-draft, .story.color[data-look="coach"] .s-coach, .story.color[data-look="yoga"] .s-yoga,
+.story[data-stage="2"] .s-draft, .story.color[data-look="coach"] .s-coach, .story.color[data-look="yoga"] .s-yoga,
 .story.color[data-look="run"] .s-run, .story.color[data-look="team"] .s-team { opacity: 1; }
 
 .top { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 22px; }
@@ -87,10 +89,14 @@ h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans)
 .btn { display: inline-block; padding: 15px 26px; border: 0; border-radius: 12px; font-weight: 600; text-decoration: none; cursor: pointer; }
 .story .btn { margin-top: 26px; background: var(--h-btn); color: var(--h-btn-text); }
 .btn:active { transform: translateY(1px); }
-.watch { margin-top: 30px; font: 400 1.9rem/1 var(--pen); color: var(--ink); display: flex; gap: 10px; align-items: center; }
+.made-so-far { display: flex; align-items: center; gap: 8px; margin-top: 24px; font-weight: 500; text-decoration: none; line-height: 1.3; }
+.made-so-far img { width: 38px; height: 38px; border-radius: 9px; box-shadow: 0 0 0 1px #d5dbe6; } .made-so-far span { margin-left: 4px; }
+.made-so-far:hover span { text-decoration: underline; text-underline-offset: 5px; }
+.watch { margin-top: 26px; font: 400 1.9rem/1 var(--pen); color: var(--ink); display: flex; gap: 10px; align-items: center; }
 .watch svg { width: 26px; height: 34px; }
 
 .big { max-width: 13ch; font: 600 clamp(2.5rem, 5.6vw, 4.5rem)/1.05 var(--sans); letter-spacing: -0.04em; }
+.panel.sketched .big { font: 400 clamp(3.6rem, 8vw, 6.4rem)/.82 var(--pen); color: var(--ink); letter-spacing: -0.01em; }
 /* The draft is still a draft: thin type in a dashed frame. */
 .panel.draft .big { font-weight: 400; letter-spacing: -0.03em; border: 2px dashed #8a94aa; border-radius: 6px; padding: .12em .2em .18em; margin-left: -.05em; }
 .story.color[data-look="yoga"] .look-type { font: 800 clamp(2.3rem, 5.2vw, 4.1rem)/1.14 "M PLUS Rounded 1c", var(--sans); letter-spacing: -0.02em; }
@@ -121,7 +127,7 @@ h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans)
   .start { grid-column: 1; min-height: 62vh; } /* keeps the sketch a sketch until people scroll */
   .stage .tiles { grid-template-columns: 1fr 1fr; }
   .start .lead { margin-top: 0; }
-  .demo { grid-column: 2; grid-row: 2 / span 4; top: max(12px, calc(50vh - 220px)); }
+  .demo { grid-column: 2; grid-row: 2 / span 9; top: max(12px, calc(50vh - 220px)); }
   .rig { zoom: var(--zoom); }
   .note { left: -12px; right: 0; }
 }
@@ -132,19 +138,21 @@ h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans)
   .lead { font-size: 1.0625rem; }
   .story .btn { padding: 14px 18px; }
   .watch { font-size: 1.7rem; line-height: 1; }
-  .panel .big { font-size: 2.05rem; }
+  .panel .big { font-size: 2.05rem; } .panel.sketched .big { font-size: 3.1rem; }
   .story.color[data-look="yoga"] .look-type { font-size: 1.85rem; }
   .story.color[data-look="run"] .look-type { font-size: 2rem; }
   .story.color[data-look="team"] .look-type { font-size: 2.7rem; }
   .stage .tiles { grid-template-columns: 1fr; gap: 10px; }
   .tile { height: 46px; }
+  .stage .note { font-size: 1.65rem; line-height: 1.22; padding: 16px 20px; border-radius: 28px; }
 }
 @media (max-width: 959px) and (max-height: 600px) { .stage { --phone: 160px; --zoom: .5; } .demo { top: 40px; } }
 @media (min-width: 960px) {
   .stage { --phone: 320px; --between: 72px; }
   .panel { grid-column: 1; min-height: 100vh; }
+  .panel[data-step="4"], .panel[data-step="5"], .panel[data-step="6"], .panel[data-step="7"] { min-height: 92vh; }
   .panel.words { min-height: calc(100vh - 76px); padding-block: 0 60px; }
-  .demo { grid-column: 2; grid-row: 1 / span 4; align-self: start; top: max(8px, calc(50vh - 318px)); margin: 0 0 56px; padding: 0; }
+  .demo { grid-column: 2; grid-row: 1 / span 9; align-self: start; top: max(24px, calc(50vh - 318px)); margin: 0 0 56px; padding: 0; }
   .cap { display: block; margin-top: 16px; text-align: center; font-weight: 600; min-height: 1.6em; }
 }
 
@@ -154,11 +162,11 @@ h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans)
 .phone { background: #fff; border: 2.5px solid var(--ink); border-radius: 46px 38px 50px 36px / 38px 50px 36px 48px; padding: 22px 16px 20px; display: grid; gap: 12px; transition: border-radius .5s, border-width .5s, padding .5s, background .4s, border-color .4s; }
 .phone.wired { border: 2px solid #8a94aa; border-radius: 40px; padding: 22.5px 16.5px 20.5px; }
 .phone.wired .drawn { opacity: 0; } .phone.wired .real { opacity: 1; font: 500 1.2rem/1 var(--sans); color: #4a5468; }
-.phone.done { border-width: 9px; border-color: var(--frame); border-radius: 46px; padding: 15.5px 9.5px 13.5px; background: var(--app); }
+.phone.done { --wall: var(--paper); border-width: 9px; border-color: var(--frame); border-radius: 46px; padding: 15.5px 9.5px 13.5px; background: var(--app); }
 .title { height: 34px; display: grid; align-items: center; padding-left: 6px; }
-.title > * { grid-area: 1 / 1; transition: opacity .4s; }
+.title > * { grid-area: 1 / 1; min-width: 0; transition: opacity .4s; }
 .title .drawn { font: 400 2rem/1 var(--pen); color: var(--ink); }
-.title .real { font: 700 1.35rem/1 var(--app-font); color: var(--app-text); opacity: 0; }
+.title .real { font: 700 1.35rem/1.3 var(--app-font); color: var(--app-text); opacity: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .phone.done .drawn { opacity: 0; } .phone.done .real { opacity: 1; }
 .block { position: relative; display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent; --x: 50%; --y: 50%; }
 .b0 { height: 112px; } .b1 { height: 98px; } .b2 { height: 146px; } .b3 { height: 56px; }
@@ -179,9 +187,9 @@ h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans)
 .wire .ring i { width: 38px; height: 38px; border-radius: 50%; border: 1.5px solid #a9b2c4; }
 .wire svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .b3 .wire { display: grid; place-items: center; padding: 0; background: #d5dbe6; }
-.note { position: absolute; z-index: 3; left: -14px; right: -14px; top: 30px; padding: 13px 18px; border-radius: 20px; background: #fff; color: #10182b; box-shadow: 0 18px 44px -10px #0008; opacity: 0; transform: translateY(-34px) scale(.96); transition: opacity .35s, transform .55s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; font-size: 1rem; line-height: 1.35; }
+.note { position: absolute; z-index: 3; left: -14px; right: -14px; bottom: calc(100% - 12px); padding: 13px 18px; border-radius: 20px; background: #fff; color: #10182b; box-shadow: 0 18px 44px -10px #0008; opacity: 0; transform: translateY(-34px) scale(.96); transition: opacity .35s, transform .55s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; font-size: 1rem; line-height: 1.35; }
 .note b { display: block; font-weight: 700; }
-.story[data-stage="3"] .note { opacity: 1; transform: none; transition-delay: .35s; }
+.story[data-stage="4"] .note, .story[data-stage="8"] .note { opacity: 1; transform: none; transition-delay: .35s; }
 .block:disabled { cursor: default; }
 .instant, .instant * { transition: none !important; }
 .m0 { background: var(--c0); color: var(--c0t); padding: 15px 18px; box-shadow: var(--c-line); }
@@ -194,10 +202,10 @@ h1 .build { font: 600 clamp(min(3.1rem, 13.4vw), 7.4vw, 5.9rem)/1.05 var(--sans)
 .m2 b { position: absolute; left: 16px; bottom: 11px; font: 700 1rem/1.2 var(--app-font); }
 .m3 { background: var(--c3); color: var(--c3t); display: grid; place-items: center; font: 700 1.1rem/1 var(--app-font); }
 
-[data-look="coach"] { --app-font: "Onest", sans-serif; --round: 16px; --frame: #0a1022; --app: #fff; --app-text: #10182b; --c0: #1d2b9a; --c0t: #fff; --c1: #eaeefb; --c1t: #10182b; --on: #1d2b9a; --on-t: #fff; --c2: #28324a; --c3: #10182b; --c3t: #fff; --c-line: none; }
-[data-look="yoga"] { --app-font: "M PLUS Rounded 1c", sans-serif; --round: 26px; --frame: #fff; --app: #fff5f2; --app-text: #3a3384; --c0: #5750a6; --c0t: #fff; --c1: #fbe0e4; --c1t: #3a3384; --on: #a94874; --on-t: #fff; --c2: #d98fb0; --c3: #3a3384; --c3t: #fff; --c-line: none; }
-[data-look="run"] { --app-font: "Tilt Neon", sans-serif; --round: 14px; --frame: #6dffa0; --app: #05060c; --app-text: #b0ffca; --c0: #0a1622; --c0t: #a9d8ff; --c1: #0a1a12; --c1t: #b0ffca; --on: #6dffa0; --on-t: #04140a; --c2: #0a0f1c; --c3: #6dffa0; --c3t: #04140a; --c-line: inset 0 0 0 1.5px currentColor; }
-[data-look="team"] { --app-font: "Big Shoulders Display", Impact, sans-serif; --round: 6px; --frame: #fff; --app: #0f2a1a; --app-text: #fff; --c0: #ffdc2e; --c0t: #10291a; --c1: #fff; --c1t: #10291a; --on: #146636; --on-t: #fff; --c2: #187040; --c3: #ffdc2e; --c3t: #10291a; --c-line: none; }
+[data-look="coach"] { --hi: #8fa2ff; --paper: linear-gradient(160deg, #2b3cc4, #141f78 60%, #0d1450); --wall-t: #fff; --icon: #fff; --icon-t: #1d2b9a; --app-font: "Onest", sans-serif; --round: 16px; --frame: #0a1022; --app: #fff; --app-text: #10182b; --c0: #1d2b9a; --c0t: #fff; --c1: #eaeefb; --c1t: #10182b; --on: #1d2b9a; --on-t: #fff; --c2: #28324a; --c3: #10182b; --c3t: #fff; --c-line: none; }
+[data-look="yoga"] { --hi: #ffd0a8; --paper: linear-gradient(#2b2f78, #7a5cae 62%, #dc93ac); --wall-t: #fff; --icon: #fff5f2; --icon-t: #a94874; --app-font: "M PLUS Rounded 1c", sans-serif; --round: 26px; --frame: #fff; --app: #fff5f2; --app-text: #3a3384; --c0: #5750a6; --c0t: #fff; --c1: #fbe0e4; --c1t: #3a3384; --on: #a94874; --on-t: #fff; --c2: #d98fb0; --c3: #3a3384; --c3t: #fff; --c-line: none; }
+[data-look="run"] { --hi: #6dffa0; --paper: radial-gradient(80% 50% at 50% 100%, #0d4a2a, #05060c); --wall-t: #d9ffe6; --icon: #6dffa0; --icon-t: #04140a; --app-font: "Tilt Neon", sans-serif; --round: 14px; --frame: #6dffa0; --app: #05060c; --app-text: #b0ffca; --c0: #0a1622; --c0t: #a9d8ff; --c1: #0a1a12; --c1t: #b0ffca; --on: #6dffa0; --on-t: #04140a; --c2: #0a0f1c; --c3: #6dffa0; --c3t: #04140a; --c-line: inset 0 0 0 1.5px currentColor; }
+[data-look="team"] { --hi: #ffdc2e; --paper: repeating-linear-gradient(#146636 0 76px, #187040 76px 152px); --wall-t: #fff; --icon: #ffdc2e; --icon-t: #10291a; --app-font: "Big Shoulders Display", Impact, sans-serif; --round: 6px; --frame: #fff; --app: #0f2a1a; --app-text: #fff; --c0: #ffdc2e; --c0t: #10291a; --c1: #fff; --c1t: #10291a; --on: #146636; --on-t: #fff; --c2: #187040; --c3: #ffdc2e; --c3t: #10291a; --c-line: none; }
 [data-look="team"] .made, [data-look="team"] .title .real { text-transform: uppercase; font-size: 1.2rem; }
 [data-look="team"] .m0 { padding-block: 12px; }
 [data-look="team"] .m0 b { font-size: 1.95rem; font-weight: 900; margin: 2px 0 3px; }
@@ -211,33 +219,86 @@ section.plain { padding-block: 76px; }
 h2 { font-weight: 600; font-size: clamp(2rem, 4.2vw, 3.1rem); line-height: 1.1; letter-spacing: -0.035em; max-width: 20ch; text-wrap: balance; }
 h3 { font-weight: 600; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.015em; }
 .soft { color: var(--soft); }
-/* Why an app: the same evening, first as a group chat, then as an app */
-.why { padding-top: 40px !important; }
-.why-top { display: grid; gap: 40px; }
-.why-top .soft { margin-top: 18px; max-width: 44ch; }
-.switch { display: inline-flex; margin-top: 28px; padding: 5px; border-radius: 16px; background: #dbe1ec; }
-.switch button { border: 0; background: none; padding: 12px 20px; border-radius: 12px; font-weight: 600; cursor: pointer; }
-.switch button[aria-pressed="true"] { background: var(--ink); color: #fff; }
-.evening { position: relative; height: 430px; max-width: 560px; width: 100%; justify-self: center; }
-.say { position: absolute; left: var(--l); top: var(--t); max-width: 74%; padding: 11px 17px; border-radius: 20px 20px 20px 5px; background: #fff; box-shadow: 0 6px 18px -8px #10182b40; font-weight: 500; line-height: 1.35; rotate: var(--r, 0deg); transition: transform .55s cubic-bezier(.5, 0, .3, 1), opacity .4s; transition-delay: calc(var(--i) * 45ms); }
-.say.me { background: var(--ink); color: #fff; border-radius: 20px 20px 5px 20px; }
-.why[data-on="1"] .say { transform: translate(var(--tx), var(--ty)) scale(.25); opacity: 0; }
-.answer { position: absolute; inset: 50% auto auto 50%; width: min(100%, 390px); translate: -50% -50%; display: grid; gap: 14px; opacity: 0; transform: scale(.9); transition: opacity .35s, transform .6s cubic-bezier(.2, 1.3, .4, 1); pointer-events: none; }
-.why[data-on="1"] .answer { opacity: 1; transform: none; transition-delay: .4s; }
-.ping { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: center; padding: 14px 18px; border-radius: 22px; background: #fff; box-shadow: 0 24px 50px -22px #10182b80; line-height: 1.35; }
-.ping i { width: 46px; height: 46px; border-radius: 12px; background: #187040; display: grid; place-items: center; }
-.ping i svg { width: 26px; height: 26px; }
-.ping b { display: block; font-weight: 700; }
-.card { padding: 22px; border-radius: 22px; background: #187040; color: #fff; box-shadow: 0 24px 50px -22px #10182b80; }
-.card strong { display: block; font: 900 2.7rem/1 "Big Shoulders Display", Impact, sans-serif; text-transform: uppercase; margin: 2px 0 16px; }
-.card .dots { flex-wrap: wrap; margin-bottom: 10px; }
-.card .dots i { background: #ffdc2e; color: #10291a; font-style: normal; }
-.card .dots i.off { background: none; color: #fff; box-shadow: inset 0 0 0 2px #ffffff80; }
-.gains { display: grid; gap: 34px; margin-top: 64px; }
-.gains h3 { font-size: 1.35rem; }
-.gains p { margin-top: 8px; max-width: 44ch; }
-@media (min-width: 640px) { .gains { grid-template-columns: 1fr 1fr; column-gap: 56px; } }
-@media (min-width: 960px) { .why-top { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 64px; align-items: center; } .gains { grid-template-columns: repeat(4, 1fr); column-gap: 36px; margin-top: 76px; } }
+/* ---------- The dream: a thought cloud that becomes the phone ----------
+   --d runs from 1 (dream) to 0 (sketch) while people scroll. The four wishes in
+   the cloud are the labels of the four parts of the app. */
+.body { position: relative; --d: 1; }
+.cloud { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.cloud .puffs { opacity: calc(1 - (1 - var(--d)) * 3); }
+.phone { position: relative; }
+.phone.dreaming { border-color: transparent; background: none; transition: none; }
+.what { position: absolute; z-index: 1; left: 0; right: 0; top: 128px; text-align: center; font: 400 1.9rem/1 var(--pen); color: var(--ink); rotate: -2deg; opacity: calc(1 - (1 - var(--d)) * 3); pointer-events: none; }
+.dreaming .title, .dreaming .block { transform: translate(calc(var(--dx) * var(--d)), calc(var(--dy) * var(--d))) rotate(calc(var(--dr) * var(--d))) scale(calc(1 + var(--ds, 0) * var(--d))); transform-origin: 0 0; }
+.dreaming .title { --dx: 36px; --dy: 133px; --dr: -2deg; --ds: .5; }
+.dreaming .b0 { --dx: 40px; --dy: 137px; --dr: 1.5deg; --ds: .22; }
+.dreaming .b1 { --dx: 22px; --dy: 60px; --dr: -1deg; --ds: .22; }
+.dreaming .b2 { --dx: 64px; --dy: -3px; --dr: 1.500deg; --ds: .22; }
+.dreaming .b3 { --dx: -34px; --dy: -99px; --dr: -2deg; --ds: .22; }
+.dreaming .sketch { border-color: rgb(29 43 154 / calc(1 - var(--d) * 3.6)); transition: none; }
+.dreaming .sketch svg { opacity: calc(1 - var(--d) * 4.5); }
+.dreaming .block { pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .cloud.fresh path { stroke-dasharray: 1; animation: line 1.7s .15s cubic-bezier(.5, 0, .3, 1) backwards; }
+  .cloud.fresh .puffs { animation: appear .4s backwards; }
+  .fresh ~ .what { animation: appear .6s .9s backwards; }
+  .phone.fresh .title, .phone.fresh .block { animation: appear .6s backwards; }
+  .phone.fresh .title { animation-delay: 1.25s; } .phone.fresh .b0 { animation-delay: 1.7s; } .phone.fresh .b1 { animation-delay: 2s; } .phone.fresh .b2 { animation-delay: 2.3s; } .phone.fresh .b3 { animation-delay: 2.6s; }
+}
+@keyframes line { from { stroke-dashoffset: 1; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes pop { from { transform: scale(0); } 70% { transform: scale(1.15); } }
+
+/* ---------- Life with the app: each chapter uses one part of the same phone ---------- */
+.block { transition: opacity .5s; }
+.phone[data-focus="0"] .block:not(.b0), .phone[data-focus="1"] .block:not(.b1) { opacity: .28; }
+.phone[data-focus="2"] .block:not(.b2) { opacity: .5; }
+.phone[data-focus="1"] .dots i { animation: pop .45s calc(var(--n) * 110ms + .3s) backwards; }
+.over { position: absolute; inset: 0; border-radius: 37px; overflow: hidden; opacity: 0; transform: scale(1.06); transition: opacity .5s, transform .6s cubic-bezier(.3, .7, .3, 1); pointer-events: none; background: var(--wall); color: var(--wall-t); font-family: var(--app-font); }
+.phone[data-view="lock"] .lock, .phone[data-view="home"] .home { opacity: 1; transform: none; }
+.lock { display: grid; grid-template-rows: auto auto 1fr; justify-items: center; padding: 78px 16px 44px; text-align: center; }
+.lock b { font: 600 5.6rem/1 var(--app-font); letter-spacing: -0.03em; }
+.lock span { margin-top: 8px; font-size: 1.35rem; }
+.lock em { align-self: end; font-style: normal; font-size: 1.35rem; }
+.home { display: grid; grid-template-columns: repeat(3, 66px); justify-content: center; align-content: center; justify-items: center; align-items: center; gap: 34px 30px; }
+.home i { width: 62px; height: 62px; border-radius: 16px; background: currentColor; opacity: .16; }
+.mine { display: grid; justify-items: center; gap: 12px; margin: 0 -40px; }
+.mine b { width: 104px; height: 104px; border-radius: 25px; display: grid; place-items: center; background: var(--icon); color: var(--icon-t); font: 700 4rem/1 var(--app-font); text-transform: uppercase; box-shadow: 0 18px 36px -14px #0009; }
+.mine span { font-size: 1.45rem; font-weight: 700; line-height: 1.2; white-space: nowrap; max-width: 280px; overflow: hidden; text-overflow: ellipsis; }
+
+.asks { position: relative; width: 100%; max-width: 460px; height: 214px; margin-bottom: 26px; }
+.say { position: absolute; left: var(--l); top: var(--t); padding: 10px 16px; border-radius: 19px 19px 19px 5px; background: #fff; color: #10182b; box-shadow: 0 10px 24px -12px #0008; font-weight: 500; line-height: 1.3; rotate: var(--r, 0deg); transition: transform .75s cubic-bezier(.6, 0, .5, 1), opacity .3s .5s; transition-delay: calc(var(--i) * 90ms), calc(var(--i) * 90ms + .42s); }
+.asks.gone .say { transform: translate(var(--tx, 200px), var(--ty, 60px)) scale(.2); opacity: 0; }
+.quiet { position: absolute; left: 0; bottom: 0; font: 400 2.4rem/1 var(--pen); opacity: 0; transition: opacity .3s; }
+.asks.gone .quiet { opacity: 1; transition: opacity .7s 1.3s; }
+.chores { list-style: none; padding: 0; margin-top: 26px; display: grid; gap: 14px; justify-items: start; font: 400 2.2rem/1 var(--pen); }
+.chores span { background: linear-gradient(currentColor, currentColor) no-repeat 0 58% / 0 2.5px; transition: background-size .5s cubic-bezier(.5, 0, .3, 1), opacity .5s; transition-delay: calc(var(--i) * .32s + .2s); }
+.chores.gone span { background-size: 100% 2.5px; opacity: .72; }
+.sum { width: 100%; max-width: 460px; margin-top: 24px; }
+.sum label, .naming label { display: block; font-weight: 600; line-height: 1.4; margin-bottom: 14px; }
+.sum input { appearance: none; -webkit-appearance: none; display: block; width: 100%; height: 34px; padding: 0; border: 0; background: none; cursor: pointer; }
+.sum input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(var(--h-btn), var(--h-btn)) no-repeat 0 / var(--fill, 16%) 100%, #ffffff45; }
+.sum input::-moz-range-track { height: 8px; border-radius: 4px; background: #ffffff45; } .sum input::-moz-range-progress { height: 8px; border-radius: 4px; background: var(--h-btn); }
+.sum input::-webkit-slider-thumb { -webkit-appearance: none; width: 30px; height: 30px; margin-top: -11px; border-radius: 50%; background: var(--h-btn); box-shadow: 0 3px 10px #0006; }
+.sum input::-moz-range-thumb { width: 30px; height: 30px; border: 0; border-radius: 50%; background: var(--h-btn); box-shadow: 0 3px 10px #0006; }
+.total { margin-top: 20px; font: 700 clamp(2.4rem, 5vw, 3.9rem)/1 var(--sans); letter-spacing: -0.04em; font-variant-numeric: tabular-nums; }
+.sum .lead { margin-top: 12px; }
+.naming { width: 100%; max-width: 340px; margin-top: 26px; }
+.versions { list-style: none; padding: 0; margin-top: 26px; display: grid; gap: 4px; justify-items: start; }
+.versions button { display: flex; gap: 14px; margin-left: -14px; padding: 10px 14px; border: 0; border-radius: 12px; background: none; color: inherit; text-align: left; font-weight: 500; line-height: 1.35; cursor: pointer; }
+.versions b { font-weight: 700; min-width: 1.9em; }
+.versions button[aria-pressed="true"] { background: var(--h-btn); color: var(--h-btn-text); }
+@media (max-width: 599px) {
+  .asks { display: flex; flex-direction: column; align-items: flex-start; gap: 9px; height: auto; margin-bottom: 22px; }
+  .say { position: static; max-width: 100%; padding: 8px 13px; font-size: .9375rem; }
+  .say:nth-child(even) { margin-left: 12px; }
+  .chores { font-size: 1.95rem; line-height: .95; gap: 16px; }
+}
+
+/* The last page of the story is empty again. */
+.blank { position: relative; margin-top: 34px; width: 270px; height: 430px; padding: 34px 26px; border: 2.5px solid #fff; border-radius: 46px 38px 50px 36px / 38px 50px 36px 48px; font: 400 2.1rem/1.12 var(--pen); color: #fff; overflow: hidden; overflow-wrap: anywhere; white-space: pre-line; }
+@media (max-width: 959px) { .blank { width: 100%; max-width: 420px; height: 150px; margin-top: 28px; padding: 24px 24px 0; border-bottom: 0; border-radius: 46px 38px 0 0 / 38px 50px 0 0; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); } .contact .grid { gap: 0 !important; } }
+.spark { margin-top: 26px; font: 400 clamp(1.9rem, 3.4vw, 2.5rem)/1 var(--pen); color: var(--w-soft); rotate: -1.5deg; transform-origin: 0 50%; }
+.world .spark + .claim { margin-top: 12px; }
 
 /* My apps: every app gets its own world */
 .apps-intro { padding-block: 76px 44px; }
@@ -285,6 +346,7 @@ h3 { font-weight: 600; font-size: 1.4rem; line-height: 1.25; letter-spacing: -0.
 #about { padding-block: 24px 64px; }
 .about-me { display: grid; gap: 28px; }
 .about-me .soft { margin-top: 16px; max-width: 54ch; font-size: 1.125rem; }
+.about-me .btn { margin-top: 26px; background: var(--ink); color: #fff; }
 .sign { font: 400 clamp(4.2rem, 17vw, 6.6rem)/.82 var(--pen); color: var(--ink); transform: rotate(-4deg); transform-origin: left center; }
 @media (min-width: 960px) { #about { padding-block: 40px 96px; } .about-me { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 72px; align-items: center; } }
 #questions { padding-top: 40px; }
@@ -323,13 +385,13 @@ footer { position: relative; margin-top: -2px; background: var(--ink-deep); colo
 footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 [hidden] { display: none !important; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
 </style>
 </head>
 <body>
 
 <div class="story" id="story" data-stage="0" data-look="coach">
-  <div class="back" aria-hidden="true"><div><div class="scene s-draft"></div><div class="scene s-coach"></div><div class="scene s-yoga"></div><div class="scene s-run"></div><div class="scene s-team"></div></div></div>
+  <div class="back" aria-hidden="true"><div><div class="scene s-draft"></div><div class="scene s-coach"></div><div class="scene s-yoga"></div><div class="scene s-run"></div><div class="scene s-team"></div><div class="scene s-evening"></div></div></div>
   <header class="wrap top">
     <a class="brand" href="#story">
       <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3h7a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-7z" fill="currentColor"/><path d="M16 3.400C13 3 10.500 3 8.800 3.400 5 4 3.600 6.500 3.300 9.500 3 14 3 18.500 3.400 23c.3 3.500 2.400 5.500 6 5.800 2.200.2 4.400.2 6.600 0" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"/></svg>
@@ -342,94 +404,101 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     <section class="panel words" data-step="0">
       <h1><span class="dream">Your idea.</span> <span class="build">Ready to tap.</span></h1>
       <div class="start">
-      <p class="lead">Got an app in mind but don’t know how to make it? I design it, build it and keep it running, so you can focus on your people.</p>
+      <p class="lead">Got an app in mind but don’t know how to make it? I design it, build it for iPhone and keep it running, so you can focus on your people.</p>
       <a class="btn" href="#contact">Tell me your idea</a>
-      <p class="watch">scroll and watch it get built <svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 8 1 17 1 27"/><path d="M5 22c3 2 6 5 8 8 2-4 4-6 8-8"/></svg></p>
+      <a class="made-so-far" href="#apps"><img src="assets/onedone-icon.webp" alt="" width="38" height="38"><img src="assets/laing-icon.webp" alt="" width="38" height="38"><span>See the two apps I’ve made</span></a>
+      <p class="watch">scroll and watch it come true <svg viewBox="0 0 26 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c3 8 1 17 1 27"/><path d="M5 22c3 2 6 5 8 8 2-4 4-6 8-8"/></svg></p>
       </div>
     </section>
 
     <div class="demo">
       <div class="rig">
         <p class="hint">tap the sketch <svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 8c10-5 20 0 22 20"/><path d="M18 22c3 2 5 4 7 7 1-4 3-6 6-8"/></svg></p>
-      <div class="phone" id="phone" role="group" aria-label="Example app, drawn as a sketch. Each button turns one part into a finished app.">
-        <div class="title" aria-hidden="true"><span class="drawn"></span><span class="real"></span></div>
-        <button class="block b0" type="button" aria-pressed="false"></button>
-        <button class="block b1" type="button" aria-pressed="false"></button>
-        <button class="block b2" type="button" aria-pressed="false"></button>
-        <button class="block b3" type="button" aria-pressed="false"></button>
-      </div>
-        <p class="note" aria-hidden="true"><b id="note-title"></b><span id="note-text"></span></p>
+        <div class="body">
+          <svg class="cloud fresh" id="cloud" viewBox="0 0 320 541" fill="#fff" stroke="#1d2b9a" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path id="cloud-line" pathLength="1"/><g class="puffs"><ellipse cx="52" cy="484" rx="17" ry="13"/><ellipse cx="22" cy="514" rx="10" ry="8"/><ellipse cx="2" cy="535" rx="5" ry="4"/></g></svg>
+          <p class="what" aria-hidden="true">what if I had</p>
+          <div class="phone dreaming fresh" id="phone" data-view="app" role="group" aria-label="Example app. It starts as an idea, becomes a sketch and then a finished app. In the sketch, each button turns one part into a finished app.">
+            <div class="title" aria-hidden="true"><span class="drawn"></span><span class="real"></span></div>
+            <button class="block b0" type="button" aria-pressed="false"></button>
+            <button class="block b1" type="button" aria-pressed="false"></button>
+            <button class="block b2" type="button" aria-pressed="false"></button>
+            <button class="block b3" type="button" aria-pressed="false"></button>
+            <div class="over lock" aria-hidden="true"><b>7:12</b><span>Tuesday evening</span><em>No new messages</em></div>
+            <div class="over home" aria-hidden="true"><i></i><i></i><i></i><i></i><span class="mine"><b id="icon"></b><span id="icon-name"></span></span><i></i><i></i><i></i><i></i></div>
+          </div>
+          <p class="note" aria-hidden="true"><b id="note-title"></b><span id="note-text"></span></p>
+        </div>
         <p class="cap" id="cap"></p>
       </div>
       <p class="sr" id="say" aria-live="polite"></p>
     </div>
 
-    <section class="panel draft" data-step="1" id="how">
-      <h2 class="big">First, you see it.</h2>
-      <p class="lead">You tell me your idea. I turn it into a draft you can tap through on your phone, for a small fixed price. If it isn’t what you want, you can stop there.</p>
+    <section class="panel sketched" data-step="1" id="how">
+      <h2 class="big">It starts with a sketch.</h2>
+      <p class="lead">Tell me what you wish your app could do. One sentence is enough. I ask the questions and draw along.</p>
     </section>
 
-    <section class="panel" data-step="2">
+    <section class="panel draft" data-step="2">
+      <h2 class="big">Soon you can try it.</h2>
+      <p class="lead">The sketch becomes a draft you can tap through on your own phone, for a small fixed price. If it isn’t what you want, you can stop there.</p>
+    </section>
+
+    <section class="panel" data-step="3">
       <h2 class="big look-type">Then I build it.</h2>
       <p class="lead">You get the real app, in a look that fits you. You always talk to me, the person who builds it, and you know the full price before I start.</p>
       <div class="pick" role="group" aria-labelledby="pick-label">
-        <p id="pick-label">Every app can look different. Try one:</p>
+        <p id="pick-label">Which one is closest to you? The story goes on with your pick.</p>
         <div class="tiles">
-        <button class="tile t-coach" type="button" data-look="coach" aria-pressed="true">Coach</button>
+        <button class="tile t-coach" type="button" data-look="coach" aria-pressed="true">Trainer</button>
         <button class="tile t-yoga" type="button" data-look="yoga" aria-pressed="false">Yoga studio</button>
         <button class="tile t-run" type="button" data-look="run" aria-pressed="false">Run club</button>
-        <button class="tile t-team" type="button" data-look="team" aria-pressed="false">Team</button>
+        <button class="tile t-team" type="button" data-look="team" aria-pressed="false">Sports team</button>
         </div>
       </div>
     </section>
 
-    <section class="panel" data-step="3">
+    <section class="panel" data-step="4" id="why">
+      <div class="asks" id="asks" aria-hidden="true"></div>
+      <h2 class="big look-type">You say it once.</h2>
+      <p class="lead" data-copy="once">You put the plan in once, and it lands on every client’s phone. The answer is there before anyone asks.</p>
+    </section>
+
+    <section class="panel" data-step="5">
+      <h2 class="big look-type">It keeps count for you.</h2>
+      <p class="lead" data-copy="count">Who trained, who skipped, who needs a nudge? You open the app and see it.</p>
+      <ul class="chores" id="chores" aria-label="What you no longer do by hand"></ul>
+    </section>
+
+    <section class="panel" data-step="6">
+      <h2 class="big look-type">You get time back.</h2>
+      <div class="sum">
+        <label for="msgs">How many of those messages do you answer in a week?</label>
+        <input type="range" id="msgs" min="5" max="100" step="5" value="20">
+        <p class="total"><output for="msgs" id="hours"></output></p>
+        <p class="lead" id="sum-text"></p>
+      </div>
+    </section>
+
+    <section class="panel" data-step="7">
+      <h2 class="big look-type">It has your name on it.</h2>
+      <p class="lead" data-copy="name">Your icon sits on your clients’ phones, next to the apps they open every day. No ads and no other trainers beside you.</p>
+      <div class="naming"><label for="own">What would you call it?</label><input id="own" maxlength="40" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Type a name"></div>
+    </section>
+
+    <section class="panel" data-step="8">
       <h2 class="big look-type">And it keeps getting better.</h2>
-      <p class="lead">Phones change, and so do your plans. For a monthly fee I take care of updates, fix bugs and make small changes.</p>
+      <p class="lead">The first version is only the start. For a monthly fee I keep your app running, fix bugs and make small changes. When you want something bigger, you get a price first.</p>
+      <ol class="versions" id="versions" aria-label="Example updates"></ol>
+      <a class="btn" href="#contact">Tell me your idea</a>
     </section>
   </div>
 </div>
 
 <main>
-  <section class="plain why" id="why" data-on="0">
-    <div class="wrap">
-      <div class="why-top">
-        <div>
-          <h2>Say it once. Everyone knows.</h2>
-          <p class="soft">Practice moves to 6 PM. In a group chat, that’s where the questions start. In your own app, it’s one tap, and the right people get it on their phone.</p>
-          <div class="switch" role="group" aria-label="Compare">
-            <button type="button" data-set="0" aria-pressed="true">Group chat</button>
-            <button type="button" data-set="1" aria-pressed="false">Your own app</button>
-          </div>
-        </div>
-        <div class="evening" id="evening" role="img" aria-label="A group chat full of questions about when practice starts.">
-          <span class="say me" style="--l:38%;--t:0;--i:0;--tx:-60px;--ty:180px">Practice moves to 6 today!</span>
-          <span class="say" style="--l:0%;--t:13%;--i:1;--r:-1.5deg;--tx:120px;--ty:130px">wait, is it still on?</span>
-          <span class="say" style="--l:30%;--t:25%;--i:2;--r:1deg;--tx:20px;--ty:80px">I thought 5:30??</span>
-          <span class="say" style="--l:4%;--t:38%;--i:3;--r:.8deg;--tx:110px;--ty:20px">Which field?</span>
-          <span class="say" style="--l:48%;--t:45%;--i:4;--r:-1.2deg;--tx:-80px;--ty:0px">can’t make it, sorry</span>
-          <span class="say" style="--l:8%;--t:58%;--i:5;--r:-.6deg;--tx:90px;--ty:-50px">who else can’t come?</span>
-          <span class="say me" style="--l:46%;--t:70%;--i:6;--r:1deg;--tx:-70px;--ty:-100px">6 PM, field 2. See above!</span>
-          <span class="say" style="--l:2%;--t:83%;--i:7;--r:1.4deg;--tx:120px;--ty:-150px">sorry, just saw this. what time?</span>
-          <div class="answer">
-            <div class="ping"><i><svg viewBox="0 0 26 26" fill="none" stroke="#ffdc2e" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="10"/><path d="M13 7v6l4 3"/></svg></i><span><b>Practice moved to 6 PM</b>Field 2. Can you make it?</span></div>
-            <div class="card">Tonight<strong>6 PM, field 2</strong><span class="dots"><i>MJ</i><i>AL</i><i>TK</i><i>RS</i><i>+5</i><i class="off">3</i></span>9 are coming, 3 can’t make it</div>
-          </div>
-        </div>
-      </div>
-      <div class="gains">
-        <div><h3>Less back and forth</h3><p class="soft">Times, plans and changes are in one place. People look them up instead of asking you.</p></div>
-        <div><h3>You reach people directly</h3><p class="soft">A message from your app lands on their phone. No feed decides who gets to see it.</p></div>
-        <div><h3>It carries your name</h3><p class="soft">Your icon is on their home screen, next to the apps they open every day.</p></div>
-        <div><h3>It can earn money</h3><p class="soft">Offer plans, classes or memberships in the same place where people already follow you.</p></div>
-      </div>
-    </div>
-  </section>
-
   <section id="apps">
     <div class="wrap apps-intro">
-      <h2>Apps I’ve made</h2>
-      <p class="soft">Each one looks and works the way its people need it.</p>
+      <h2>I’ve done this before</h2>
+      <p class="soft">Two apps for two very different jobs. One is my own idea. The other I rebuilt for a company.</p>
     </div>
 
     <div class="dusk" aria-hidden="true"><svg class="stars" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMid slice" fill="#fff"><circle cx="544" cy="171" r="1.1" opacity="0.6"/><circle cx="543" cy="251" r="0.9" opacity="0.6"/><circle cx="228" cy="158" r="1.7" opacity="0.95"/><circle cx="734" cy="70" r="1.1" opacity="0.6"/><circle cx="368" cy="44" r="1.7" opacity="0.8"/><circle cx="759" cy="181" r="1.1" opacity="0.6"/><circle cx="1148" cy="197" r="1.3" opacity="0.6"/><circle cx="991" cy="37" r="0.8" opacity="0.6"/><circle cx="234" cy="85" r="0.8" opacity="0.95"/><circle cx="928" cy="108" r="1.3" opacity="0.8"/><circle cx="1004" cy="160" r="1.7" opacity="0.45"/><circle cx="110" cy="197" r="1.1" opacity="0.45"/><circle cx="1187" cy="289" r="0.8" opacity="0.8"/><circle cx="845" cy="105" r="0.9" opacity="0.6"/><circle cx="615" cy="28" r="1.3" opacity="0.45"/><circle cx="11" cy="77" r="0.8" opacity="0.95"/><circle cx="479" cy="40" r="1.7" opacity="0.95"/><circle cx="408" cy="104" r="0.8" opacity="0.8"/><circle cx="149" cy="87" r="0.8" opacity="0.6"/><circle cx="23" cy="146" r="1.1" opacity="0.95"/><circle cx="538" cy="71" r="1.7" opacity="0.95"/><circle cx="463" cy="127" r="0.9" opacity="0.95"/><circle cx="11" cy="253" r="1.3" opacity="0.8"/><circle cx="369" cy="259" r="0.9" opacity="0.95"/><circle cx="231" cy="289" r="1.3" opacity="0.8"/><circle cx="1177" cy="78" r="1" opacity="0.45"/><circle cx="445" cy="188" r="0.9" opacity="0.45"/><circle cx="688" cy="254" r="0.9" opacity="0.8"/><circle cx="279" cy="185" r="1.7" opacity="0.45"/><circle cx="234" cy="220" r="1.3" opacity="0.8"/><circle cx="313" cy="242" r="1.3" opacity="0.8"/><circle cx="1106" cy="284" r="0.9" opacity="0.8"/><circle cx="251" cy="24" r="1" opacity="0.45"/><circle cx="65" cy="96" r="1.3" opacity="0.6"/><circle cx="437" cy="261" r="1" opacity="0.95"/><circle cx="51" cy="25" r="1" opacity="0.95"/><circle cx="837" cy="280" r="0.8" opacity="0.6"/><circle cx="62" cy="273" r="1.7" opacity="0.45"/><circle cx="1090" cy="115" r="1.7" opacity="0.8"/><circle cx="1022" cy="275" r="0.8" opacity="0.6"/><circle cx="698" cy="184" r="0.8" opacity="0.6"/><circle cx="313" cy="132" r="1" opacity="0.45"/><circle cx="895" cy="28" r="1.3" opacity="0.45"/><circle cx="114" cy="26" r="1.7" opacity="0.95"/><circle cx="179" cy="185" r="1.3" opacity="0.45"/><circle cx="796" cy="74" r="1.1" opacity="0.8"/></svg></div>
@@ -437,6 +506,7 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
       <div class="wrap">
         <div class="text">
           <h3 class="app-name"><img src="assets/onedone-icon.webp" alt="" width="58" height="58">ONEdone</h3>
+          <p class="spark">what if a to-do list showed just one task?</p>
           <p class="claim">The to-do list that climbs</p>
           <p class="about">It shows you one task at a time. Every task you finish takes you higher, past the Eiffel Tower and up to Everest.</p>
           <ul class="feats">
@@ -459,6 +529,7 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
       <div class="wrap">
         <div class="text">
           <h3 class="app-name"><img src="assets/laing-icon.webp" alt="" width="58" height="58">Laing Innotech</h3>
+          <p class="spark">what if your phone could move your desk?</p>
           <p class="claim">Your desk moves with one tap</p>
           <p class="about">The app for height-adjustable desks with a Laing controller. It moves the desk, remembers your heights and works with Siri, in eight languages.</p>
           <ul class="feats">
@@ -482,8 +553,9 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
       <p class="sign" aria-hidden="true">Andreas Laing</p>
       <div>
         <h2>Hi, I’m Andreas</h2>
-        <p class="soft">I build apps on my own, from the first sketch to the App Store. ONEdone is my own app. For Laing Innotech I rebuilt the app for their desk controllers from the ground up.</p>
+        <p class="soft">I build apps on my own, from the first sketch to the App Store. ONEdone was my own idea, and you can download it today. For Laing Innotech I rebuilt the app for their desk controllers from the ground up. The new version is on its way.</p>
         <p class="soft">If we work together, you talk to me and nobody else. I read your message, I draw your draft and I build your app.</p>
+        <a class="btn" href="#contact">Tell me your idea</a>
       </div>
     </div>
   </section>
@@ -492,10 +564,13 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     <div class="wrap faq">
       <h2>Good to know before you start</h2>
       <div>
-        <details open><summary>What does it cost?</summary><p class="soft">You get a fixed price before I start. The draft comes first and costs only a small part, so you see your app before you decide on the rest.</p></details>
+        <details open><summary>What does it cost?</summary><p class="soft">You get a fixed price before I start, in writing. The draft comes first and costs only a small part, so you see your app before you decide on the rest. If I build the app, the price of the draft comes off. After the launch there are two running costs: a monthly fee if I look after your app, and Apple’s $99 a year for your developer account.</p></details>
+        <details><summary>Do I even need my own app?</summary><p class="soft">Not always. If a ready-made app does the job, I’ll tell you, because it costs you less. Your own app makes sense when you want one thing to work exactly your way, under your name.</p></details>
         <details><summary>I’m not technical. Is that a problem?</summary><p class="soft">No. Tell me in your own words what should happen in your app. I take care of the technical part.</p></details>
-        <details><summary>Who does the app belong to?</summary><p class="soft">You. It is published under your name, in your own App Store and Google Play accounts. I help you set them up.</p></details>
-        <details><summary>How long does it take?</summary><p class="soft">That depends on the app. You get a date together with the price. I build one app at a time, so yours doesn’t compete with five others.</p></details>
+        <details><summary>Who does the app belong to?</summary><p class="soft">You. Once it’s paid, the design and the code I made for your app are yours, and that’s in the agreement. The app is published under your name, in your own Apple developer account. I help you set it up.</p></details>
+        <details><summary>What if I want to stop later?</summary><p class="soft">You can cancel the monthly care any month. The app stays yours, and another developer can take over the code.</p></details>
+        <details><summary>iPhone or Android?</summary><p class="soft">I build for iPhone. If you also need Android, tell me, and you get a separate price for it.</p></details>
+        <details><summary>How long does it take?</summary><p class="soft">A small app takes about six to eight weeks after you’ve said yes to the draft. I build one app at a time, so yours doesn’t compete with five others.</p></details>
       </div>
     </div>
   </section>
@@ -504,8 +579,9 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
   <section class="plain contact" id="contact">
     <div class="wrap grid">
       <div>
-        <h2>What’s your dream app?</h2>
-        <p class="intro">One sentence is enough. I read every message myself and write back by email.</p>
+        <h2>This phone is still empty. What’s your idea?</h2>
+        <p class="intro">One sentence is enough. I read every message myself and write back by email with a few questions. That costs you nothing.</p>
+        <p class="blank" id="blank" aria-hidden="true">what if I had…</p>
       </div>
       <div>
         <!-- The Web3Forms access key below is meant to be public. -->
@@ -514,8 +590,11 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
           <input type="hidden" name="subject" value="New app idea from sketchtotap.com">
           <div hidden><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
           <div><label for="idea">Your idea</label><textarea id="idea" name="idea" required aria-describedby="idea-error"></textarea><p class="error" id="idea-error">Write a few words about your idea.</p></div>
-          <div><label for="look">Which look comes closest?</label>
-            <select id="look" name="look"><option value="">Not sure yet</option><option value="coach">Clear, like the coach app</option><option value="yoga">Soft, like the yoga app</option><option value="run">Glowing, like the run club app</option><option value="team">Bold, like the team app</option></select></div>
+          <div class="pair">
+            <div><label for="app-name">A name for it, if you have one</label><input id="app-name" name="app_name" autocomplete="off" maxlength="40"></div>
+            <div><label for="look">Which look comes closest?</label>
+            <select id="look" name="look"><option value="">Not sure yet</option><option value="coach">Clear, like the trainer app</option><option value="yoga">Soft, like the yoga app</option><option value="run">Glowing, like the run club app</option><option value="team">Bold, like the team app</option></select></div>
+          </div>
           <div class="pair">
             <div><label for="name">Name</label><input id="name" name="name" autocomplete="name" required aria-describedby="name-error"><p class="error" id="name-error">Enter your name.</p></div>
             <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required aria-describedby="email-error"><p class="error" id="email-error">Enter an email address I can reply to.</p></div>
@@ -548,51 +627,112 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
   var art = function (p) { return '<svg viewBox="0 0 280 146" preserveAspectRatio="xMidYMid slice">' + p + '</svg>'; };
   var tri = '<path d="M112 56c1 18 0 36 2 56 16-9 32-17 48-29-16-9-33-17-50-27z"/>';
 
-  // Four example apps. Same four parts, four different looks.
+  // Four example apps. Each one has four wishes that become four parts, and its own words for the story.
   var LOOKS = {
-    coach: { note: ['Update 1.1', 'New: a rest timer between sets'], say: 'coach app', drawn: 'my coaching app', real: 'Today',
-      next: ['what do I train today?', 'Today’s workout', 'Upper body, 40 min', '6 exercises'],
-      row: ['my week', ['M', 'T', 'W', 'T', 'F'], 3, '3 of 5 workouts done'],
-      media: ['show me how', sk(tri), art('<g fill="#6f83d9"><rect x="66" y="58" width="148" height="16" rx="4"/><rect x="44" y="34" width="22" height="64" rx="7"/><rect x="26" y="46" width="14" height="40" rx="6"/><rect x="214" y="34" width="22" height="64" rx="7"/><rect x="240" y="46" width="14" height="40" rx="6"/></g>' + play('#1d2b9a')), 'Dumbbell row, 2 min'],
-      send: ['ask my coach!', 'Message my coach'] },
-    yoga: { note: ['Update 1.1', 'New: a waitlist for full classes'], say: 'yoga studio app', drawn: 'my studio app', real: 'Studio',
-      next: ['when is my class?', 'Next class', 'Evening flow, 7 PM', 'Room 1, mats are there'],
+    coach: { say: 'trainer app', drawn: 'my own app', real: 'Today',
+      next: ['what’s on today?', 'Today’s workout', 'Upper body, 40 min', '6 exercises'], moved: 'Upper body, 40 min',
+      row: ['who trained?', ['MJ', 'AL', 'TK', 'RS', 'BW'], 4, '4 of 5 trained today'],
+      media: ['show them how', sk(tri), art('<g fill="#6f83d9"><rect x="66" y="58" width="148" height="16" rx="4"/><rect x="44" y="34" width="22" height="64" rx="7"/><rect x="26" y="46" width="14" height="40" rx="6"/><rect x="214" y="34" width="22" height="64" rx="7"/><rect x="240" y="46" width="14" height="40" rx="6"/></g>' + play('#1d2b9a')), 'Dumbbell row, 2 min'],
+      send: ['message everyone!', 'Message my clients'],
+      told: ['Your workout is ready', 'Upper body, 40 min'],
+      asks: ['what do I train today?', 'can you resend the plan?', 'how many sets again?', 'sorry, just saw this'],
+      once: 'You put the plan in once, and it lands on every client’s phone. The answer is there before anyone asks.',
+      count: 'Who trained, who skipped, who needs a nudge? You open the app and see it.',
+      chores: ['resending the plan', 'asking “did you train?”', 'the spreadsheet'],
+      name: 'Your icon sits on your clients’ phones, next to the apps they open every day. No ads and no other trainers beside you.',
+      updates: ['A rest timer between sets', 'A chart for every lift', 'Training plans people can buy'], cards: [['timer', 'Rest timer'], ['chart', 'Bench press, 8 weeks'], ['buy', '6-week plan']] },
+    yoga: { say: 'yoga studio app', drawn: 'my studio app', real: 'Studio',
+      next: ['when is class?', 'Next class', 'Evening flow, 7 PM', 'Room 1, mats are there'], moved: 'Evening flow, 7:30',
       row: ['who’s in?', ['MJ', 'AL', 'TK', '', ''], 3, '2 spots left'],
       media: ['breathing video', sk(tri), art('<circle cx="140" cy="66" r="50" fill="#ffd0a8"/><path d="M0 112c50-40 90-34 140-8s100 14 140-14v56H0z" fill="#a4507f"/>' + play('#a94874')), 'Breathing, 5 min'],
-      send: ['book it!', 'Save my spot'] },
-    run: { note: ['Update 1.1', 'New: see who runs your pace'], say: 'run club app', drawn: 'my run club', real: 'Run club',
-      next: ['where do we meet?', 'Tonight', 'Night run, 9 PM', '5 miles, easy pace'],
+      send: ['book it!', 'Save my spot'],
+      told: ['Tonight starts at 7:30 PM', 'Evening flow, room 1'],
+      asks: ['is class on tonight?', 'any spots left?', 'do I need a mat?', 'sorry, just saw this'],
+      once: 'Class starts half an hour later tonight. You change it once, and everyone who booked gets it on their phone.',
+      count: 'Who booked, who canceled, how many spots are left? You see it before you unlock the studio.',
+      chores: ['names on paper', 'the “who’s coming?” text', 'counting mats'],
+      name: 'Your icon sits on your students’ phones, next to the apps they open every day. No ads and no other studios beside you.',
+      updates: ['A waitlist for full classes', 'A reminder before class', 'Class passes in the app'], cards: [['list', 'Waitlist, 3 people'], ['bell', '1 hour before class'], ['buy', '10-class pass']] },
+    run: { say: 'run club app', drawn: 'my run club', real: 'Run club',
+      next: ['where do we meet?', 'Tonight', 'Night run, 9 PM', '5 miles, easy pace'], moved: 'Night run, 9:30',
       row: ['who’s running?', ['MJ', 'AL', 'TK', 'RS', '+9'], 5, '13 runners are in'],
       media: ['the route', sk('<path d="M34 118c30-10 26-46 58-50s40 34 72 26 24-46 60-52"/><path d="M218 34l8 8M226 34l-8 8"/>'), art('<g stroke="#1d3350" stroke-width="2"><path d="M0 40h280M0 84h280M56 0v146M128 0v146M206 0v146"/></g><path d="M30 104c30-8 26-48 58-52s40 34 72 26 24-44 74-46" fill="none" stroke="#6dffa0" stroke-width="5" stroke-linecap="round"/><circle cx="30" cy="104" r="7" fill="#a9d8ff"/><circle cx="234" cy="32" r="7" fill="#6dffa0"/>'), 'Tonight’s route'],
-      send: ['count me in!', 'I’m in'] },
-    team: { note: ['Update 1.1', 'New: a carpool list for away games'], say: 'team app', drawn: 'my team app', real: 'Team',
-      next: ['when is practice?', 'Next practice', 'Tuesday, 5:30 PM', 'Field 2, bring water'],
+      send: ['count me in!', 'I’m in'],
+      told: ['Tonight we start at 9:30', 'Same place, easy pace'],
+      asks: ['where do we meet?', 'how far tonight?', 'is it on if it rains?', 'sorry, just saw this'],
+      once: 'The start moves to 9:30. You change it once, and everyone with the app gets it on their phone, with the place and the route.',
+      count: 'Who’s in, who’s out, who’s new? You see it before you tie your shoes.',
+      chores: ['posting the route again', 'counting thumbs up', 'waiting for the last maybe'],
+      name: 'Your icon sits on your runners’ phones, next to the apps they open every day. No ads and no other clubs beside you.',
+      updates: ['See who runs your pace', 'Every route, saved', 'Sign-up for your yearly race'], cards: [['list', '3 run your pace'], ['chart', 'Your last 8 runs'], ['buy', 'Club race, June']] },
+    team: { say: 'team app', drawn: 'my team app', real: 'Team',
+      next: ['when is practice?', 'Next practice', 'Tuesday, 5:30 PM', 'Field 2, bring water'], moved: 'Tuesday, 6 PM',
       row: ['who’s coming??', ['MJ', 'AL', 'TK', 'RS', '+5'], 5, '9 of 12 are coming'],
       media: ['drill video', sk(tri + '<path d="M20 124c14-8 24-10 36-4M224 40c12 2 22 8 30 18M246 58l9 1 0-9"/>'), art('<g fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="2"><path d="M140 0v146"/><circle cx="140" cy="66" r="38"/><path d="M0 28h38v80H0M280 28h-38v80h38"/></g><g fill="none" stroke="#ffdc2e" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"><path d="M68 94L112 24M168 24l44 70"/></g><g fill="#ffdc2e"><circle cx="64" cy="100" r="7"/><circle cx="140" cy="15" r="7"/><circle cx="216" cy="100" r="7"/></g>' + play('#146636')), 'Triangle passing, 4 min'],
-      send: ['message everyone!', 'Message the team'] }
+      send: ['message everyone!', 'Message the team'],
+      told: ['Practice moves to 6 PM', 'Field 2. Can you make it?'],
+      asks: ['wait, is it still on?', 'I thought 5:30??', 'which field?', 'sorry, just saw this'],
+      once: 'Practice moves to 6 PM. You change it once, and everyone with the app gets it on their phone.',
+      count: 'Who’s coming, who’s out, who hasn’t answered? You see it before you leave for the field.',
+      chores: ['counting replies', 'texting the quiet ones', 'the list on paper'],
+      name: 'Your icon sits on the phones of players and parents, next to the apps they open every day. Your colors, your name, no ads.',
+      updates: ['A carpool list for away games', 'A reminder the night before', 'Season fees, paid in the app'], cards: [['list', 'Carpool, 2 seats left'], ['bell', 'Tonight at 8 PM'], ['buy', 'Season fee']] }
   };
 
-  var story = document.getElementById('story'), phone = document.getElementById('phone');
-  var blocks = [].slice.call(phone.querySelectorAll('.block'));
-  var tiles = [].slice.call(document.querySelectorAll('.tile'));
-  var cap = document.getElementById('cap'), say = document.getElementById('say'), hint = document.querySelector('.hint');
-  var CAPS = ['Your idea', 'Your draft', 'Your app', 'Your app, a little better'];
-  var timers = [], touched = false, stage = 0, tapped = [false, false, false, false];
+  var $ = function (id) { return document.getElementById(id); }, all = function (q, el) { return [].slice.call((el || document).querySelectorAll(q)); };
+  var story = $('story'), phone = $('phone'), body = phone.parentNode, blocks = all('.block', phone), tiles = all('.tile');
+  var cap = $('cap'), say = $('say'), hint = document.querySelector('.hint'), asks = $('asks'), chores = $('chores'), versions = $('versions');
+  var CAPS = ['A thought', 'A sketch', 'Your draft', 'Your app', 'Nobody has to ask', 'Everyone counted', 'A quiet evening', 'On their home screen', 'Your app, a little better'];
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches, small = matchMedia('(max-width: 959px)');
+  var timers = [], touched = false, stage = 0, dream = 1, tapped = [false, false, false, false], look = 'coach', own = '';
+  var later = function (f, ms) { timers.push(setTimeout(f, ms)); };
   var layers = function (sketch, wire, n, made) { return '<span class="layer sketch" aria-hidden="true">' + sketch + '</span><span class="layer wire" aria-hidden="true">' + wire + '</span><span class="layer made m' + n + '" aria-hidden="true">' + made + '</span>'; };
   var CROSS = '<svg viewBox="0 0 280 146" preserveAspectRatio="none" fill="none" stroke="#c3cbd9" stroke-width="1.5"><path d="M0 0l280 146M280 0L0 146"/></svg><svg viewBox="0 0 280 146" fill="#fff" stroke="#8a94aa" stroke-width="1.500"><circle cx="140" cy="73" r="24"/><path d="M133 62v22l18-11z"/></svg>';
+  var SPOTS = [['0%', '0px', '-1.5deg'], ['26%', '52px', '1deg'], ['4%', '106px', '.8deg'], ['20%', '160px', '-1.2deg']];
 
   function draw(name) {
     var L = LOOKS[name];
+    look = name;
     phone.querySelector('.drawn').textContent = L.drawn;
-    phone.querySelector('.real').textContent = L.real;
-    var dots = L.row[1].map(function (t, i) { return '<i' + (i < L.row[2] ? '' : ' class="off"') + '>' + t + '</i>'; }).join('');
+    var dots = L.row[1].map(function (t, i) { return '<i style="--n:' + i + '"' + (i < L.row[2] ? '' : ' class="off"') + '>' + t + '</i>'; }).join('');
     blocks[0].innerHTML = layers(L.next[0] + S0, L.next[1] + '<u style="width:78%"></u><u style="width:52%"></u>', 0, L.next[1] + '<b>' + L.next[2] + '</b>' + L.next[3]);
     blocks[1].innerHTML = layers(L.row[0] + S1, '<span class="ring"><i></i><i></i><i></i><i></i><i></i></span><u style="width:60%"></u>', 1, '<span class="dots">' + dots + '</span>' + L.row[3]);
     blocks[2].innerHTML = layers(L.media[0] + L.media[1], CROSS, 2, L.media[2] + '<b>' + L.media[3] + '</b>');
     blocks[3].innerHTML = layers(L.send[0], L.send[1], 3, L.send[1]);
     [L.next[1] + ': ' + L.next[2], L.row[3], L.media[3], L.send[1]].forEach(function (t, i) { blocks[i].setAttribute('aria-label', t); });
-    document.getElementById('note-title').textContent = L.note[0];
-    document.getElementById('note-text').textContent = L.note[1];
+    all('[data-copy]').forEach(function (p) { p.textContent = L[p.dataset.copy]; });
+    asks.innerHTML = L.asks.map(function (t, i) { return '<span class="say" style="--i:' + i + ';--l:' + SPOTS[i][0] + ';--t:' + SPOTS[i][1] + ';--r:' + SPOTS[i][2] + '">' + t + '</span>'; }).join('') + '<span class="quiet">all answered.</span>';
+    chores.innerHTML = L.chores.map(function (t, i) { return '<li><span style="--i:' + i + '">' + t + '</span></li>'; }).join('');
+    versions.innerHTML = L.updates.map(function (t, i) { return '<li><button type="button" aria-pressed="' + (i === 0) + '"><b>' + ['1.1', '1.2', '2.0'][i] + '</b><span>' + t + '</span></button></li>'; }).join('');
+    all('button', versions).forEach(function (b, i) { b.addEventListener('click', function () { stop(); blocks.forEach(function (o) { press(o, true); }); update(i); say.textContent = 'The example app now shows update ' + b.textContent; }); });
+    title();
+  }
+  // The name people type shows up in the app, on the home screen and in the form.
+  function title() {
+    phone.querySelector('.real').textContent = own || LOOKS[look].real;
+    $('icon-name').textContent = own || 'Your app';
+    $('icon').textContent = (own || 'Your app').charAt(0);
+  }
+  // Small pictures for the part that each update adds to the app.
+  var NEW = {
+    timer: '<circle cx="140" cy="58" r="42" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="9"/><path d="M140 16a42 42 0 1 1-40 55" fill="none" stroke="var(--hi)" stroke-width="9" stroke-linecap="round"/><text x="140" y="67" text-anchor="middle" fill="#fff" font-size="26" font-weight="700">0:45</text>',
+    chart: '<g fill="#fff" fill-opacity=".38"><rect x="40" y="74" width="18" height="26" rx="4"/><rect x="66" y="68" width="18" height="32" rx="4"/><rect x="92" y="71" width="18" height="29" rx="4"/><rect x="118" y="58" width="18" height="42" rx="4"/><rect x="144" y="52" width="18" height="48" rx="4"/><rect x="170" y="44" width="18" height="56" rx="4"/><rect x="196" y="36" width="18" height="64" rx="4"/></g><rect x="222" y="20" width="18" height="80" rx="4" fill="var(--hi)"/>',
+    list: '<g fill="#fff" fill-opacity=".38"><rect x="76" y="20" width="126" height="12" rx="6"/><rect x="76" y="50" width="98" height="12" rx="6"/><rect x="76" y="80" width="112" height="12" rx="6"/></g><g fill="var(--hi)"><circle cx="48" cy="26" r="12"/><circle cx="48" cy="56" r="12"/><circle cx="48" cy="86" r="12"/></g>',
+    bell: '<path d="M112 80c8-8 8-18 8-32a20 20 0 0 1 40 0c0 14 0 24 8 32z" fill="#fff"/><path d="M131 87a9 9 0 0 0 18 0z" fill="#fff"/><circle cx="162" cy="30" r="11" fill="var(--hi)"/>',
+    buy: '<rect x="44" y="20" width="192" height="76" rx="14" fill="#fff" fill-opacity=".18"/><rect x="62" y="38" width="78" height="11" rx="5.500" fill="#fff"/><rect x="62" y="60" width="54" height="11" rx="5.500" fill="#fff" fill-opacity=".5"/><rect x="158" y="41" width="62" height="34" rx="17" fill="var(--hi)"/><path d="M178 58l8 8 14-16" fill="none" stroke="var(--c2)" stroke-width="4.500" stroke-linecap="round" stroke-linejoin="round"/>'
+  };
+  // Swaps the video part for the new part, or puts the video back.
+  function part(i) {
+    var L = LOOKS[look], m = blocks[2].querySelector('.m2');
+    m.innerHTML = i < 0 ? L.media[2] + '<b>' + L.media[3] + '</b>' : art(NEW[L.cards[i][0]]) + '<b>' + L.cards[i][1] + '</b>';
+    if (!calm && i >= 0) m.animate([{ transform: 'scale(.9)', opacity: .3 }, { transform: 'none', opacity: 1 }], { duration: 420, easing: 'cubic-bezier(.2,1.3,.4,1)' });
+  }
+  function note(t) { $('note-title').textContent = t[0]; $('note-text').textContent = t[1]; }
+  function update(i) {
+    all('button', versions).forEach(function (b, n) { b.setAttribute('aria-pressed', n === i ? 'true' : 'false'); });
+    note(['Update ' + ['1.1', '1.2', '2.0'][i], LOOKS[look].updates[i]]);
+    part(i);
+    if (!calm && i) document.querySelector('.note').animate([{ transform: 'translateY(-14px) scale(.97)' }, { transform: 'none' }], { duration: 380, easing: 'cubic-bezier(.2,1.3,.4,1)' });
   }
   function press(b, on, x, y) {
     if (x !== undefined) { b.style.setProperty('--x', x + '%'); b.style.setProperty('--y', y + '%'); }
@@ -600,8 +740,17 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     phone.classList.toggle('done', blocks.every(function (o) { return o.getAttribute('aria-pressed') === 'true'; }));
   }
   function stop() { timers.forEach(clearTimeout); timers = []; }
-  function build(delay) {
-    blocks.forEach(function (b, i) { timers.push(setTimeout(function () { press(b, true, 12, 30); }, delay + i * 140)); });
+  function build(delay) { blocks.forEach(function (b, i) { later(function () { press(b, true, 12, 30); }, delay + i * 140); }); }
+
+  // What the phone shows in each chapter.
+  function scene() {
+    var L = LOOKS[look], n = stage, card = blocks[0].querySelector('.m0 b');
+    phone.dataset.view = n === 6 ? 'lock' : n === 7 ? 'home' : 'app';
+    phone.dataset.focus = n === 4 ? '0' : n === 5 ? '1' : n === 8 ? '2' : '';
+    if (n !== 8) part(-1);
+    card.textContent = n >= 4 ? L.moved : L.next[2];
+    if (n === 4) note(L.told);
+    if (n === 8) { update(0); if (!calm) { later(function () { update(1); }, 2600); later(function () { update(2); }, 5200); } }
   }
   // The scroll position decides how finished the app is.
   function setStage(n) {
@@ -609,18 +758,20 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     var before = stage;
     stage = n; stop();
     story.dataset.stage = n;
-    story.classList.toggle('color', n >= 2);
-    phone.classList.toggle('wired', n === 1);
-    hint.style.opacity = n === 0 ? 1 : 0;
+    story.classList.toggle('color', n >= 3);
+    phone.classList.toggle('wired', n === 2);
+    hint.style.opacity = n === 1 ? 1 : 0;
     cap.textContent = CAPS[n];
-    blocks.forEach(function (b) { b.disabled = n >= 2; });
-    if (n >= 2) { if (before < 2) build(80); else blocks.forEach(function (b) { press(b, true); }); }
-    else blocks.forEach(function (b, i) { press(b, n === 0 && tapped[i]); });
+    blocks.forEach(function (b) { b.disabled = n !== 1 && n !== 2; });
+    if (n >= 3) { if (before < 3) build(80); else blocks.forEach(function (b) { press(b, true); }); }
+    else blocks.forEach(function (b, i) { press(b, n === 1 && tapped[i]); });
+    if (n === 1 && !touched) later(function () { if (!touched) { tapped[0] = true; press(blocks[0], true, 20, 50); } }, 1300);
+    scene();
   }
 
   blocks.forEach(function (b, i) {
     b.addEventListener('click', function (e) {
-      if (stage > 1) return;
+      if (stage !== 1 && stage !== 2) return;
       touched = true;
       var r = b.getBoundingClientRect(), mouse = e.detail > 0;
       tapped[i] = b.getAttribute('aria-pressed') !== 'true';
@@ -628,7 +779,7 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
     });
   });
 
-  // Picking an example changes the look of this part of the page and rebuilds the app.
+  // Picking an example changes the look and the words of the rest of the story.
   tiles.forEach(function (t) {
     t.addEventListener('click', function () {
       stop();
@@ -640,44 +791,100 @@ footer .wrap { display: grid; gap: 8px; font-size: 1rem; }
       draw(name);
       void phone.offsetWidth;
       phone.classList.remove('instant');
-      build(120);
-      document.getElementById('look').value = name;
+      if (stage >= 3) build(120);
+      scene();
+      $('look').value = name;
       say.textContent = 'Showing the ' + LOOKS[name].say;
     });
   });
 
+  // The cloud and the phone outline are made of the same points, so one can turn into the other.
+  var N = 220, from = [], to = [];
+  (function () {
+    var x0 = 1.25, y0 = 1.25, x1 = 318.75, y1 = 539.75, r = 44, w = x1 - x0 - 2 * r, h = y1 - y0 - 2 * r, q = Math.PI * r / 2, P = 2 * (w + h) + 4 * q;
+    function arc(cx, cy, a, t) { return [cx + r * Math.cos(a + t / r), cy + r * Math.sin(a + t / r)]; }
+    function edge(s) {
+      if (s < w) return [x0 + r + s, y0]; s -= w;
+      if (s < q) return arc(x1 - r, y0 + r, -Math.PI / 2, s); s -= q;
+      if (s < h) return [x1, y0 + r + s]; s -= h;
+      if (s < q) return arc(x1 - r, y1 - r, 0, s); s -= q;
+      if (s < w) return [x1 - r - s, y1]; s -= w;
+      if (s < q) return arc(x0 + r, y1 - r, Math.PI / 2, s); s -= q;
+      if (s < h) return [x0, y1 - r - s]; s -= h;
+      return arc(x0 + r, y0 + r, Math.PI, s);
+    }
+    for (var i = 0; i < N; i++) {
+      var s = i / N, p = edge(s * P), a = 2 * Math.PI * s - Math.PI / 2 - .55;
+      var puff = Math.abs(Math.sin(s * Math.PI * 11)), k = .885 + .15 * Math.pow(puff, .7) + .025 * Math.sin(s * 6 * Math.PI + 1);
+      to.push(p); from.push([157 + 168 * k * Math.cos(a), 268 + 206 * k * Math.sin(a)]);
+    }
+  })();
+  var line = $('cloud-line'), cloud = $('cloud');
+  function shape(d) {
+    if (d === dream && line.hasAttribute('d')) return;
+    dream = d;
+    body.style.setProperty('--d', d.toFixed(3));
+    phone.classList.toggle('dreaming', d > 0);
+    cloud.style.display = d > 0 ? '' : 'none';
+    if (d < 1) [cloud, phone].forEach(function (e) { e.classList.remove('fresh'); });
+    if (d > 0 || !line.hasAttribute('d')) line.setAttribute('d', 'M' + from.map(function (f, i) { return (to[i][0] + (f[0] - to[i][0]) * d).toFixed(1) + ' ' + (to[i][1] + (f[1] - to[i][1]) * d).toFixed(1); }).join('L') + 'Z');
+  }
+
   draw('coach');
   cap.textContent = CAPS[0];
-  setTimeout(function () { if (!touched && stage === 0) { tapped[0] = true; press(blocks[0], true, 20, 50); } }, 1400);
+  hint.style.opacity = 0;
+  blocks.forEach(function (b) { b.disabled = true; });
+  setTimeout(function () { [cloud, phone].forEach(function (e) { e.classList.remove('fresh'); }); }, 3600);
 
   // Stage = the last panel whose top has passed the reading line.
-  var panels = [].slice.call(document.querySelectorAll('.panel')), small = matchMedia('(max-width: 959px)');
+  var panels = all('.panel'), waiting = false;
+  function passed(el, at) { return el.getBoundingClientRect().top <= innerHeight * at; }
   function locate() {
-    var line = innerHeight * 0.55, n = 0;
-    panels.forEach(function (p, i) { if (i && p.getBoundingClientRect().top <= line) n = i; });
+    waiting = false;
+    var n = 0, at = innerHeight * 0.55, first = panels[1].getBoundingClientRect().top + scrollY - at;
+    panels.forEach(function (p, i) { if (i && p.getBoundingClientRect().top <= at) n = i; });
+    var t = Math.min(1, Math.max(0, (scrollY / Math.max(first, 1) - .1) / .88));
+    if (calm) t = t < .5 ? 0 : 1;
+    shape(n > 0 ? 0 : 1 - t * t * (3 - 2 * t));
     setStage(n);
+    var gone = passed(asks, .3);
+    if (gone && !asks.classList.contains('gone')) {
+      var p = phone.getBoundingClientRect();
+      all('.say', asks).forEach(function (s) {
+        var r = s.getBoundingClientRect();
+        s.style.setProperty('--tx', Math.round(p.left + p.width / 2 - r.left - r.width / 2) + 'px');
+        s.style.setProperty('--ty', Math.round(p.top + p.height * .25 - r.top - r.height / 2) + 'px');
+      });
+    }
+    asks.classList.toggle('gone', gone);
+    chores.classList.toggle('gone', passed(chores, .68));
   }
-  addEventListener('scroll', locate, { passive: true });
-  addEventListener('resize', locate);
+  function ask() { if (!waiting) { waiting = true; requestAnimationFrame(locate); } }
+  addEventListener('scroll', ask, { passive: true });
+  addEventListener('resize', ask);
   locate();
 
-  // Why an app: switch between the group chat and the app. Flips once by itself when it comes into view.
-  var why = document.getElementById('why'), evening = document.getElementById('evening'), flipped = false;
-  var choices = [].slice.call(why.querySelectorAll('.switch button'));
-  function compare(on) {
-    why.dataset.on = on;
-    choices.forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.set === on ? 'true' : 'false'); });
-    evening.setAttribute('aria-label', on === '1' ? 'The app: practice moved to 6 PM, field 2. 9 are coming, 3 can’t make it.' : 'A group chat full of questions about when practice starts.');
+  // Two minutes per message, times 52 weeks. The number of messages is the visitor's own.
+  var msgs = $('msgs');
+  function add() {
+    var hours = Math.round(msgs.value * 2 * 52 / 60), days = Math.round(hours / 8);
+    msgs.style.setProperty('--fill', (msgs.value - msgs.min) / (msgs.max - msgs.min) * 100 + '%');
+    $('hours').textContent = hours + ' hours a year';
+    $('sum-text').textContent = 'That’s what ' + msgs.value + ' messages a week cost you today, at two minutes each' + (days > 1 ? ': about ' + days + ' working days.' : days ? ': about one working day.' : '.') + ' Your app can answer the simple ones for you.';
   }
-  choices.forEach(function (b) { b.addEventListener('click', function () { flipped = true; compare(b.dataset.set); }); });
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    var seen = new IntersectionObserver(function (e) {
-      if (!e[0].isIntersecting) return;
-      seen.disconnect();
-      setTimeout(function () { if (!flipped) compare('1'); }, 2600);
-    }, { threshold: 0.7 });
-    seen.observe(evening);
+  msgs.addEventListener('input', add); add();
+
+  var mine = $('own'), named = $('app-name'), typed = false;
+  mine.addEventListener('input', function () { own = mine.value.trim(); title(); if (!typed) named.value = own; });
+  named.addEventListener('input', function () { typed = named.value !== ''; });
+
+  // The empty phone next to the form writes along.
+  var idea = $('idea'), blank = $('blank');
+  function write() {
+    var t = idea.value.trim(), n = named.value.trim();
+    blank.textContent = (n ? n + ':\n' : '') + (t ? (t.length > 150 ? t.slice(0, 150) + '…' : t) : 'what if I had…');
   }
+  [idea, named, mine].forEach(function (f) { f.addEventListener('input', write); });
 
   // My apps: tap a feature or a phone to bring that screen to the front.
   [].forEach.call(document.querySelectorAll('.world'), function (world) {

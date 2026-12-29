@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 1-minute desk check | SketchToFlow</title>
+<meta name="description" content="Seven quick questions about a normal day at your office. You find out where time gets lost, and whether it’s worth doing anything about it.">
+<link rel="canonical" href="https://sketchtotap.com/check.html">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sketchtotap.com/check.html">
+<meta property="og:title" content="The 1-minute desk check">
+<meta property="og:description" content="Seven quick questions about a normal day at your office. Sometimes the answer is that you don’t need us.">
+<meta property="og:image" content="https://sketchtotap.com/assets/share-automation.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23ffffff'/%3E%3Cg transform='translate(3.20 3.20) scale(0.9)'%3E%3Cpath d='M8 14.5c2.5-11 13.5-11 16 0s13.5 11 16 0 13.5-11 16 0' fill='none' stroke='%231d2b9a' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8 38c8-5.400 16-5.400 24 0s16 5.400 24 0' fill='none' stroke='%231d2b9a' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M8 56H56' fill='none' stroke='%231d2b9a' stroke-width='7.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/g%3E%3C/svg%3E">
+<style>
+@font-face { font-family: "Onest"; font-weight: 400 700; font-display: swap; src: url(assets/schrift-onest.woff2) format("woff2"); }
+@font-face { font-family: "Reenie Beanie"; font-display: swap; src: url(assets/schrift-reenie-beanie.woff2) format("woff2"); }
+:root { --ink: #1d2b9a; --volt: #2a3cff; --deep: #0e1445; --note: #ffe45c; --text: #10182b; --soft: #4a5468; }
+* { box-sizing: border-box; margin: 0; } html, body { min-height: 100%; } body { background: #c9d1e3; color: var(--text); font: 400 1.125rem/1.5 "Onest", -apple-system, "Segoe UI", sans-serif; transition: background-color .6s; }
+button, input { font: inherit; color: inherit; } a { color: inherit; } :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 8px; } [hidden] { display: none !important; }
+main { max-width: 860px; min-height: 100vh; min-height: 100svh; margin: auto; padding: 26px clamp(18px, 5vw, 48px) 40px; display: grid; grid-template-rows: auto 1fr auto; gap: 26px; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; font-weight: 700; } header a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; text-decoration: none; font-size: 1.25rem; letter-spacing: -.02em; } header svg { width: 34px; height: 34px; flex: none; }
+.sheets { display: flex; gap: 9px; } .sheets i { width: 24px; height: 30px; border-radius: 3px; background: #fff; rotate: var(--r); translate: 0 var(--y); box-shadow: 0 6px 12px -6px #10182b80; transition: rotate .5s cubic-bezier(.3, 1.6, .5, 1), translate .5s, background .3s; } .sheets i:nth-child(3n + 1) { background: var(--note); } .sheets i:nth-child(3n) { background: #ff9fc6; } .sheets i.ok { rotate: 0deg; translate: 0 0; background: var(--volt); }
+#q { align-self: center; } h1 { font-weight: 600; font-size: clamp(2rem, 6vw, 3.5rem); line-height: 1.06; letter-spacing: -.035em; text-wrap: balance; } h1:focus { outline: none; } .pen { font: 400 clamp(2.6rem, 8vw, 4.2rem)/.9 "Reenie Beanie", cursive; color: var(--ink); display: block; }
+.lead { margin-top: 16px; max-width: 52ch; font-size: 1.2rem; } .opts { display: grid; gap: 12px; margin-top: 30px; } .opt { min-height: 60px; padding: 14px 22px; border: 0; border-radius: 12px; background: #fff; text-align: left; font-weight: 600; font-size: 1.15rem; cursor: pointer; box-shadow: 0 10px 20px -14px #10182b80; } .opt:hover { background: var(--note); }
+.btn { display: inline-block; min-height: 56px; padding: 15px 28px; border: 0; border-radius: 12px; background: var(--volt); color: #fff; font-weight: 600; text-decoration: none; cursor: pointer; } .back { min-height: 44px; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 6px; cursor: pointer; }
+.slide { margin-top: 30px; padding: 24px; border-radius: 16px; background: #fff; } .slide label { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 600; } .slide output { font-size: 2.6rem; line-height: 1; letter-spacing: -.04em; color: var(--volt); font-variant-numeric: tabular-nums; } .slide input { width: 100%; height: 44px; accent-color: var(--volt); } .slide p { margin: 18px 0 10px; font-weight: 600; } .mins { display: flex; flex-wrap: wrap; gap: 10px; } .mins button { min-height: 48px; padding: 8px 20px; border: 2px solid #b6c0d4; border-radius: 12px; background: none; font-weight: 600; cursor: pointer; } .mins button[aria-pressed="true"] { background: var(--volt); border-color: var(--volt); color: #fff; } .slide + .btn { margin-top: 22px; }
+.box { margin-top: 26px; padding: 22px 24px; border-radius: 16px; background: #fff; } .box h2 { font-size: 1.2rem; letter-spacing: -.01em; } .box p, .box ul { margin-top: 6px; } .box ul { padding-left: 20px; } .box.tip { background: var(--note); } .next { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 28px; }
+footer { color: #333d54; font-size: 1rem; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style></head><body><main>
+<header><a href="automation.html" aria-label="SketchToFlow, back to the main page"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M8 15c1.3-11.3 10.7-11.3 12 0s10.7 11.3 12 0 10.700-11.300 12 0 10.700 11.300 12 0" fill="none" stroke="#1d2b9a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 39.5c7.5-6 16.500-6 24 0s16.500 6 24 0" fill="none" stroke="#1d2b9a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 57H56" fill="none" stroke="#1d2b9a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>SketchToFlow</a><div class="sheets" id="sheets" aria-hidden="true"></div></header>
+<section id="q"><noscript><h1>This check needs JavaScript.</h1><p class="lead"><a href="automation.html#contact">Write to us instead</a>, and we’ll ask you the questions by email.</p></noscript></section>
+<footer>A rough check, not an audit. Your answers stay on your device, and you don’t need to leave an email. <a href="privacy.html">Privacy policy</a></footer>
+</main><script>
+(function () {
+  // Every answer hints at where time gets lost: t typing, s slow prices, c chasing information, k knowledge in one head, m missed people, p unpaid invoices.
+  var Q = [
+    ['It’s 6 p.m. on a Tuesday. Who’s still at work, and on what?', [['Nobody, we’re done', {}], ['Me, catching up on paperwork', { t: 2 }], ['Someone typing things in', { t: 3 }], ['Someone answering messages', { m: 2, c: 1 }]]],
+    ['Your best office person is out for two weeks. What happens first?', [['Nothing, others step in', {}], ['Paperwork piles up', { t: 2 }], ['Quotes or orders go out late', { s: 3 }], ['Nobody finds anything', { k: 3 }]]],
+    ['A customer asks, “Where’s my order?” How do you find out?', [['One look at the screen', {}], ['I check two or three places', { c: 3 }], ['I ask the one person who knows', { k: 2, c: 1 }], ['I call them back later', { m: 2, c: 1 }]]],
+    ['What’s on the note closest to your screen?', [['No notes here', {}], ['Someone to call back', { m: 3 }], ['Someone who owes us money', { p: 3 }], ['A price or a part number', { k: 2, s: 1 }], ['Something to type in later', { t: 3 }]]],
+    ['Someone asks for a price at 9 a.m. When do they have it?', [['Within the hour', {}], ['The same day', {}], ['In a day or two', { s: 2 }], ['When somebody finds the time', { s: 3 }]]],
+    ['What did you mean to do this month and never got to?', [['Nothing, I’m caught up', {}], ['Call customers', { m: 2 }], ['Chase unpaid invoices', { p: 3 }], ['Look at my numbers', { c: 2 }], ['Write down how we do things', { k: 3 }], ['Take a day off', { t: 1, s: 1 }]]]
+  ];
+  var KIND = {
+    t: ['The same things get typed again and again.', 'AI can read what comes in and fill in a draft. Someone looks it over and says yes.', 'Check your software first. QuickBooks Online, for example, can turn emailed bills and receipts into entries for you to review.'],
+    s: ['Prices leave your office too slowly.', 'AI can read the request and prepare the quote from your price list. You check it and send it.', 'Write one good template for your ten most common requests. That alone can save a lot of back and forth.'],
+    c: ['The answers are in too many places.', 'The right setup collects orders, emails and papers in one list, so anyone can answer in one look.', 'Pick one shared list for open orders, and don’t use any other for two weeks.'],
+    k: ['Too much is in one person’s head.', 'Once the steps are written down, a lot of them can run by themselves, and the person can take a vacation.', 'Record your best person explaining one task, and turn it into a checklist.'],
+    p: ['Your money comes in too late.', 'Reminders can go out by themselves, in your tone, and stop as soon as someone pays.', 'QuickBooks Online can send invoice reminders by itself. Switch that on before you pay anyone to build something.'],
+    m: ['People slip through.', 'Calls and messages can be answered right away, sorted and put on one list, so nobody gets forgotten.', 'Set up an automatic text or email that says when you’ll call back.']
+  };
+  var picks = [], count = 30, mins = 5, at = -1, box = document.getElementById('q'), sheets = document.getElementById('sheets');
+  function el(t, c, x) { var e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }
+  for (var i = 0; i < 7; i++) { var s = el('i'); s.style.cssText = '--r:' + [-16, 11, -8, 19, -13, 9, -20][i] + 'deg;--y:' + [3, -4, 5, -2, 4, -5, 2][i] + 'px'; sheets.append(s); }
+  function button(cls, text, act) { var b = el('button', cls, text); b.type = 'button'; b.addEventListener('click', act); return b; }
+  function go(n) { at = n; draw(); }
+  function draw() {
+    box.replaceChildren(); [].forEach.call(sheets.children, function (e, i) { e.classList.toggle('ok', i < at); });
+    document.body.style.backgroundColor = 'rgb(' + [201, 209, 227].map(function (v) { return Math.round(v + (255 - v) * Math.max(0, at) / 7 * .85); }) + ')';
+    var h = el('h1'); h.tabIndex = -1;
+    if (at < 0) { h.append(el('span', 'pen', 'One minute.'), 'Seven questions about a normal day.'); box.append(h, el('p', 'lead', 'You find out where time gets lost in your office, and if it’s worth doing anything about it. Sometimes the answer is no.')); var n = el('div', 'next'); n.append(button('btn', 'Start the check', function () { go(0); })); box.append(n); return; }
+    if (at < Q.length) {
+      h.textContent = Q[at][0]; var o = el('div', 'opts'); Q[at][1].forEach(function (a, i) { o.append(button('opt', a[0], function () { picks[at] = i; go(at + 1); })); }); box.append(h, o);
+    } else if (at === Q.length) {
+      h.textContent = 'On a normal day, how many emails, calls and papers need someone to do something?';
+      var w = el('div', 'slide'), l = el('label', '', 'About'), out = el('output', '', String(count)), r = el('input'); r.type = 'range'; r.min = 5; r.max = 200; r.step = 5; r.value = count; l.htmlFor = r.id = 'count'; l.append(out); r.addEventListener('input', function () { count = +r.value; out.textContent = count; });
+      var m = el('div', 'mins'); [2, 5, 10, 20].forEach(function (v) { var b = button('', v + ' minutes', function () { mins = v; [].forEach.call(m.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); }); }); b.setAttribute('aria-pressed', String(v === mins)); m.append(b); });
+      w.append(l, r, el('p', '', 'And how long does one take?'), m); box.append(h, w, button('btn', 'Show me the result', function () { go(at + 1); }));
+    } else { result(h); }
+    if (at > 0 || at === 0) { var bk = el('div', 'next'); bk.append(button('back', at > Q.length ? 'Start over' : 'Back', function () { if (at > Q.length) { picks = []; go(-1); } else go(at - 1); })); box.append(bk); }
+    h.focus({ preventScroll: true }); scrollTo(0, 0);
+  }
+  function result(h) {
+    var sum = { t: 0, s: 0, c: 0, k: 0, m: 0, p: 0 }, all = 0; picks.forEach(function (p, i) { var g = Q[i][1][p][1]; for (var k in g) { sum[k] += g[k]; all += g[k]; } });
+    var top = Object.keys(sum).sort(function (a, b) { return sum[b] - sum[a]; })[0], hours = Math.round(count * mins * 21 / 60), kind = KIND[top];
+    var calm = all <= 3, big = !calm && top !== 'p' && (hours >= 46 || (top === 'm' && sum.m >= 5));
+    h.textContent = calm ? 'You don’t need us.' : kind[0];
+    box.append(h, el('p', 'lead', calm ? 'Your office sounds well organized. Save the money, and come back if that changes.' : big ? 'By your numbers, about ' + hours + ' hours a month go into handling what comes in. Only part of that can be taken over, but it’s enough to take a closer look.' : top === 'p' ? 'Good news: you most likely don’t need anything custom for this. Try the tip below first.' : 'By your numbers, it’s about ' + hours + ' hours a month. That’s most likely too little for a custom automation. Try the tip below first.'));
+    if (!calm) {
+      var why = el('div', 'box'), ul = el('ul'); why.append(el('h2', '', 'Why we think so'));
+      picks.forEach(function (p, i) { if (Q[i][1][p][1][top]) ul.append(el('li', '', Q[i][0] + ' You said: “' + Q[i][1][p][0] + '.”')); }); why.append(ul); box.append(why);
+      var tip = el('div', 'box tip'); tip.append(el('h2', '', 'Try this first, it’s free'), el('p', '', kind[2])); box.append(tip);
+      if (big) { var help = el('div', 'box'); help.append(el('h2', '', 'What automation could do'), el('p', '', kind[1])); box.append(help); }
+    }
+    var n = el('div', 'next'), a = el('a', 'btn', big ? 'Talk to us, the first call is free' : 'See how it works'); a.href = big ? 'automation.html#contact' : 'automation.html'; n.append(a); box.append(n);
+  }
+  draw();
+})();
+</script></body></html>
